@@ -1,0 +1,10 @@
+src/tools/BashTool/bashPermissions.test.ts
+src/tools/AgentTool/builtInAgents.test.ts
+src/tools/AgentTool/agentToolUtils.test.ts
+src/tools/WebFetchTool/utils.test.ts
+src/commands/headless.test.ts
+src/commands/agent.test.ts
+src/commands/goal/goal.test.tsx
+src/utils/ShellCommand.test.ts
+src/utils/terminalShellEnvironment.test.ts
+src/cli/__tests__/structuredIO.test.ts

@@ -1,0 +1,48 @@
+=== 工具系统依赖分析 ===
+时间: 2026年 06月 29日 星期一 00:04:10 CST
+
+# 分析BashTool依赖链
+src/tools/BashTool/utils.ts:import { getOriginalCwd } from 'src/bootstrap/state.js'
+src/tools/BashTool/utils.ts:import { logEvent } from 'src/services/analytics/index.js'
+src/tools/BashTool/utils.ts:import type { ToolPermissionContext } from 'src/Tool.js'
+src/tools/BashTool/utils.ts:import { getCwd } from 'src/utils/cwd.js'
+src/tools/BashTool/utils.ts:import { pathInAllowedWorkingPath } from 'src/utils/permissions/filesystem.js'
+src/tools/BashTool/utils.ts:import { setCwd } from 'src/utils/Shell.js'
+src/tools/BashTool/BashToolResultMessage.tsx:import { removeSandboxViolationTags } from 'src/utils/sandbox/sandbox-ui-utils.js';
+src/tools/BashTool/shouldUseSandbox.ts:import { getFeatureValue_CACHED_MAY_BE_STALE } from 'src/services/analytics/growthbook.js'
+src/tools/BashTool/bashSecurity.ts:import { logEvent } from 'src/services/analytics/index.js'
+src/tools/BashTool/BashTool.tsx:import type { CanUseToolFn } from 'src/hooks/useCanUseTool.js';
+src/tools/BashTool/BashTool.tsx:import type { AppState } from 'src/state/AppState.js';
+
+# 分析MCP工具依赖链
+
+# 分析技能工具依赖链
+src/tools/SkillTool/UI.tsx:import { SubAgentProvider } from 'src/components/CtrlOToExpand.js';
+src/tools/SkillTool/UI.tsx:import { FallbackToolUseErrorMessage } from 'src/components/FallbackToolUseErrorMessage.js';
+src/tools/SkillTool/UI.tsx:import { FallbackToolUseRejectedMessage } from 'src/components/FallbackToolUseRejectedMessage.js';
+src/tools/SkillTool/prompt.ts:import type { Command } from 'src/commands.js'
+src/tools/SkillTool/SkillTool.ts:import { getProjectRoot } from 'src/bootstrap/state.js'
+src/tools/SkillTool/SkillTool.ts:import { buildTool, type ToolDef } from 'src/Tool.js'
+src/tools/SkillTool/SkillTool.ts:import type { Command } from 'src/types/command.js'
+src/tools/SkillTool/SkillTool.ts:import { logForDebugging } from 'src/utils/debug.js'
+src/tools/SkillTool/SkillTool.ts:import type { PermissionDecision } from 'src/utils/permissions/PermissionResult.js'
+src/tools/SkillTool/SkillTool.ts:import { getRuleByContentsForTool } from 'src/utils/permissions/permissions.js'
+src/tools/SkillTool/SkillTool.ts:import { buildPluginCommandTelemetryFields } from 'src/utils/telemetry/pluginTelemetry.js'
+
+# 分析文件操作工具依赖链
+src/tools/FileReadTool/limits.ts:import { getFeatureValue_CACHED_MAY_BE_STALE } from 'src/services/analytics/growthbook.js'
+src/tools/FileReadTool/limits.ts:import { MAX_OUTPUT_SIZE } from 'src/utils/file.js'
+src/tools/FileEditTool/FileEditTool.ts:import { logEvent } from 'src/services/analytics/index.js'
+src/tools/FileEditTool/UI.tsx:import { FileEditToolUseRejectedMessage } from 'src/components/FileEditToolUseRejectedMessage.js';
+src/tools/FileEditTool/UI.tsx:import { MessageResponse } from 'src/components/MessageResponse.js';
+src/tools/FileEditTool/UI.tsx:import { extractTag } from 'src/utils/messages.js';
+src/tools/FileWriteTool/UI.tsx:import { MessageResponse } from 'src/components/MessageResponse.js';
+src/tools/FileWriteTool/UI.tsx:import { extractTag } from 'src/utils/messages.js';
+src/tools/GlobTool/UI.tsx:import { MessageResponse } from 'src/components/MessageResponse.js';
+src/tools/GlobTool/UI.tsx:import { extractTag } from 'src/utils/messages.js';
+src/tools/FileWriteTool/FileWriteTool.ts:import { logEvent } from 'src/services/analytics/index.js'
+src/tools/FileReadTool/UI.tsx:import { extractTag } from 'src/utils/messages.js';
+src/tools/FileEditTool/utils.ts:import { logError } from 'src/utils/log.js'
+src/tools/FileEditTool/utils.ts:import { expandPath } from 'src/utils/path.js'
+src/tools/FileEditTool/utils.ts:import { countCharInString } from 'src/utils/stringUtils.js'
+

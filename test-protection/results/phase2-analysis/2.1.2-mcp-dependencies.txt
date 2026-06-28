@@ -1,0 +1,41 @@
+=== 2.1.2 MCP服务依赖关系分析 ===
+开始时间: 2026年 06月 29日 星期一 00:25:20 CST
+
+# 1. 检查MCP工具对MCP服务的直接依赖
+分析时间: 2026年 06月 29日 星期一 00:25:58 CST
+
+## ListMcpResourcesTool 对MCP服务的依赖:
+
+# 2. MCP服务自身的依赖分析
+分析时间: 2026年 06月 29日 星期一 00:28:18 CST
+
+## MCP客户端 (client.ts) 依赖:
+  - import { feature } from 'bun:bundle'
+  - import { Client } from '@modelcontextprotocol/sdk/client/index.js'
+  - import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+  - import mapValues from 'lodash-es/mapValues.js'
+  - import memoize from 'lodash-es/memoize.js'
+  - import zipObject from 'lodash-es/zipObject.js'
+  - import pMap from 'p-map'
+
+## MCP连接管理器依赖:
+  - import { c as _c } from "react/compiler-runtime";
+  - import React, { createContext, type ReactNode, useContext, useMemo } from 'react';
+  - import type { MCPServerConnection, ScopedMcpServerConfig, ServerResource } from './types.js';
+  - import { useManageMCPConnections } from './useManageMCPConnections.js';
+
+# 3. MCP服务的依赖层级
+分析时间: 2026年 06月 29日 星期一 00:30:15 CST
+
+**依赖链总结**: 
+
+1. **MCP工具层**
+   - ListMcpResourcesTool → 依赖 MCP客户端
+   - ReadMcpResourceTool → 依赖 MCP客户端
+
+2. **MCP服务层**
+   - MCP客户端 → 依赖 MCP SDK、配置系统、错误处理
+   - MCP连接管理器 → 依赖 连接状态管理、认证处理
+
+=== 分析完成 ===
+完成时间: 2026年 06月 29日 星期一 00:30:15 CST

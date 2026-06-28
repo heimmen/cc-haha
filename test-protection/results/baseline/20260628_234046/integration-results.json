@@ -1,0 +1,19 @@
+[
+  {
+    "name": "test__d_src_skills____echo_________________________echo______________________",
+    "command": "test -d src/skills && echo '技能目录存在' || echo '技能目录缺失'",
+    "exitCode": 0,
+    "duration": .002486205,
+    "output": "技能目录存在\n",
+    "timestamp": "2026-06-28T23:41:35+08:00"
+  }
+,
+  {
+    "name": "test__d_src_services_mcp____echo__MCP_________________echo__MCP______________",
+    "command": "test -d src/services/mcp && echo 'MCP目录存在' || echo 'MCP目录缺失'",
+    "exitCode": 0,
+    "duration": .001988565,
+    "output": "MCP目录存在\n",
+    "timestamp": "2026-06-28T23:41:35+08:00"
+  }
+]

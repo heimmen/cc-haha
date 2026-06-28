@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-06-28T23:40:46+08:00",
+  "system": {
+    "os": "Linux",
+    "kernel": "6.8.0-79-generic",
+    "architecture": "x86_64"
+  },
+  "runtime": {
+    "node": "v22.15.1",
+    "bun": "1.3.14",
+    "npm": "10.9.2"
+  },
+  "project": {
+    "gitBranch": "simplify-cli-with-skills",
+    "gitCommit": "be1476c7",
+    "projectRoot": "/home/liuchong/git/cliu-cc-haha"
+  },
+  "testConfig": {
+    "criticalTestsFile": "/home/liuchong/git/cliu-cc-haha/test-protection/scripts/../config/critical-tests.json",
+    "resultsDir": "/home/liuchong/git/cliu-cc-haha/test-protection/scripts/../results/baseline/20260628_234046"
+  }
+}

@@ -1,0 +1,69 @@
+=== 2.1.1 工具系统依赖分析 ===
+开始时间: 2026年 06月 29日 星期一 00:17:39 CST
+
+# 1. BashTool 依赖分析
+分析时间: 2026年 06月 29日 星期一 00:18:36 CST
+
+## 关键依赖模块:
+- src/bootstrap/state.js
+- src/hooks/useCanUseTool.js
+- src/services/analytics/growthbook.js
+- src/services/analytics/index.js
+- src/state/AppState.js
+- src/Tool.js
+- src/utils/cwd.js
+- src/utils/permissions/filesystem.js
+- src/utils/sandbox/sandbox-ui-utils.js
+- src/utils/Shell.js
+
+# 2. MCP工具 依赖分析
+分析时间: 2026年 06月 29日 星期一 00:19:29 CST
+
+## ListMcpResourcesTool 关键依赖:
+
+# 3. SkillTool 依赖分析
+分析时间: 2026年 06月 29日 星期一 00:20:25 CST
+
+## SkillTool 关键依赖:
+- src/bootstrap/state.js
+- src/commands.js
+- src/components/CtrlOToExpand.js
+- src/components/FallbackToolUseErrorMessage.js
+- src/components/FallbackToolUseRejectedMessage.js
+- src/Tool.js
+- src/types/command.js
+- src/utils/debug.js
+- src/utils/permissions/PermissionResult.js
+- src/utils/permissions/permissions.js
+- src/utils/telemetry/pluginTelemetry.js
+
+# 4. 文件操作工具 依赖分析
+分析时间: 2026年 06月 29日 星期一 00:21:23 CST
+
+## FileReadTool 关键依赖:
+  - src/services/analytics/growthbook.js
+  - src/utils/file.js
+  - src/utils/messages.js
+
+## FileWriteTool 关键依赖:
+  - src/components/MessageResponse.js
+  - src/services/analytics/index.js
+  - src/utils/messages.js
+
+## FileEditTool 关键依赖:
+  - src/components/FileEditToolUseRejectedMessage.js
+  - src/components/MessageResponse.js
+  - src/services/analytics/index.js
+  - src/utils/log.js
+  - src/utils/messages.js
+  - src/utils/path.js
+  - src/utils/stringUtils.js
+
+## GlobTool 关键依赖:
+  - src/components/MessageResponse.js
+  - src/utils/messages.js
+
+=== 分析完成总结 ===
+完成时间: 2026年 06月 29日 星期一 00:22:10 CST
+
+**关键发现**: 

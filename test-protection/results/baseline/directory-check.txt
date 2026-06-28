@@ -1,0 +1,11 @@
+=== 目录结构检查 ===
+时间: 2026年 06月 28日 星期日 23:29:01 CST
+
+✅ desktop - 存在 (9.2M)
+✅ adapters - 存在 (868K)
+✅ docs - 存在 (100M)
+✅ src - 存在 (39M)
+✅ src/skills - 存在 (404K)
+✅ src/services/mcp - 存在 (476K)
+✅ src/tools - 存在 (3.4M)
+✅ test-protection - 存在 (116K)

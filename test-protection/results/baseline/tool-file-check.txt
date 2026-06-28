@@ -1,0 +1,28 @@
+=== 核心工具文件检查 ===
+时间: 2026年 06月 28日 星期日 23:31:33 CST
+
+✅ src/tools/BashTool/BashTool.tsx
+✅ src/tools/FileReadTool/FileReadTool.ts
+✅ src/tools/FileWriteTool/FileWriteTool.ts
+✅ src/tools/FileEditTool/FileEditTool.ts
+✅ src/tools/GlobTool/GlobTool.ts
+❌ src/tools/AgentTool/AgentTool.ts
+   可能替代: src/tools/AgentTool/AgentTool.tsx
+✅ src/tools/SkillTool/SkillTool.ts
+✅ src/tools/ListMcpResourcesTool/ListMcpResourcesTool.ts
+✅ src/tools/ReadMcpResourceTool/ReadMcpResourceTool.ts
+✅ src/tools/WebFetchTool/WebFetchTool.ts
+✅ src/skills/loadSkillsDir.ts
+✅ src/skills/bundledSkills.ts
+✅ src/skills/mcpSkillBuilders.ts
+✅ src/services/mcp/client.ts
+❌ src/services/mcp/serverManager.ts
+✅ src/services/mcp/officialRegistry.ts
+✅ src/Tool.ts
+✅ src/entrypoints/cli.tsx
+✅ src/main.tsx
+✅ src/commands.ts
+
+=== 实际文件检查补充 ===
+AgentTool实际文件: src/tools/AgentTool/AgentTool.tsx (存在)
+MCP管理器实际文件: src/services/mcp/MCPConnectionManager.tsx (存在)

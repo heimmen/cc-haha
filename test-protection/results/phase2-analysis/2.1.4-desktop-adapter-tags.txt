@@ -1,0 +1,74 @@
+=== 2.1.4 桌面和适配器组件标记 ===
+开始时间: 2026年 06月 29日 星期一 00:38:11 CST
+
+# 1. 桌面组件标记
+分析时间: 2026年 06月 29日 星期一 00:39:51 CST
+
+## 桌面相关目录和文件:
+- desktop/ - 9.2M (完整桌面应用)
+- preload.ts - 桌面预加载脚本
+- src/commands/desktop/ - 桌面相关命令
+  大小: 12K
+
+# 2. 桌面相关导入标记
+分析时间: 2026年 06月 29日 星期一 00:40:16 CST
+
+## 核心代码中对桌面的引用:
+搜索 src/ 目录中对 desktop/ 的导入...
+- src/commands.ts:import desktop from './commands/desktop/index.js'
+- src/components/DesktopHandoff.tsx:import { getDesktopInstallStatus, openCurrentSessionInDesktop } from '../utils/desktopDeepLink.js';
+- src/server/api/desktop-ui.ts:import { DesktopUiPreferencesService } from '../services/desktopUiPreferencesService.js'
+- src/server/index.ts:import { ensureDesktopCliLauncherInstalled } from './services/desktopCliLauncherService.js'
+- src/server/api/settings.ts:import { ensureDesktopCliLauncherInstalled } from '../services/desktopCliLauncherService.js'
+- src/server/services/desktopCliLauncherService.ts:import { resolveClaudeCliLauncher } from '../../utils/desktopBundledCli.js'
+- src/server/router.ts:import { handleDesktopUiApi } from './api/desktop-ui.js'
+- src/server/__tests__/desktop-ui-preferences.test.ts:import { handleDesktopUiApi } from '../api/desktop-ui.js'
+- src/server/__tests__/desktop-ui-preferences.test.ts:import { DesktopUiPreferencesService } from '../services/desktopUiPreferencesService.js'
+- src/utils/shell/bashProvider.ts:import { resolveClaudeCliLauncher } from '../desktopBundledCli.js'
+
+# 3. 适配器组件标记
+分析时间: 2026年 06月 29日 星期一 00:41:46 CST
+
+## 适配器相关目录和文件:
+- adapters/ - 868K (IM适配器系统)
+  子目录:
+  - .
+  - ..
+  - common
+  - dingtalk
+  - feishu
+  - telegram
+  - wechat
+  - whatsapp
+
+# 4. 适配器相关导入标记
+分析时间: 2026年 06月 29日 星期一 00:42:17 CST
+
+## 核心代码中对适配器的引用:
+搜索 src/ 目录中对适配器的导入...
+- src/server/api/adapters.ts:import { loadConfig } from '../../../adapters/common/config.js'
+- src/server/__tests__/adapters.test.ts:import { handleAdaptersApi } from '../api/adapters.js'
+- src/server/router.ts:import { handleAdaptersApi } from './api/adapters.js'
+- src/server/api/sessions.ts:import { SessionStore } from '../../../adapters/common/session-store.js'
+
+
+# 5. 标记总结
+**可安全移除的组件**:
+
+## 桌面组件 (标记: 🟢 低风险 - 安全移除)
+1. desktop/ (9.2M) - 完整桌面应用
+2. preload.ts - 桌面预加载脚本
+3. 任何 src/components/desktop/ 目录
+4. 任何 src/commands/desktop/ 目录
+
+## 适配器组件 (标记: 🟢 低风险 - 安全移除)
+1. adapters/ (868K) - 全部IM适配器
+   - 包括: telegram/, wechat/, feishu/, dingtalk/, whatsapp/ 等
+
+**处理建议**:
+- 这些组件与核心CLI功能无直接依赖
+- 移除后需要清理相关导入语句
+- 移除后应立即运行测试验证
+
+=== 标记完成 ===
+完成时间: $(date)

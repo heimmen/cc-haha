@@ -1,0 +1,28 @@
+[
+  {
+    "name": "__bin_claude_haha___version_",
+    "command": "./bin/claude-haha --version",
+    "exitCode": 0,
+    "duration": .026624238,
+    "output": "999.0.0-local (Claude Code)\n",
+    "timestamp": "2026-06-28T23:40:47+08:00"
+  }
+,
+  {
+    "name": "__bin_claude_haha___help_",
+    "command": "./bin/claude-haha --help",
+    "exitCode": 1,
+    "duration": 7.123681105,
+    "output": "error: Cannot find module 'lodash-es/cloneDeep.js' from '/home/liuchong/git/cliu-cc-haha/src/utils/slowOperations.ts'\n\nBun v1.3.14 (Linux x64)\n",
+    "timestamp": "2026-06-28T23:40:54+08:00"
+  }
+,
+  {
+    "name": "__bin_claude_haha___headless___print__test__",
+    "command": "./bin/claude-haha --headless --print 'test'",
+    "exitCode": 1,
+    "duration": 41.505940927,
+    "output": "error: Cannot find package 'commander' from '/home/liuchong/.bun/install/cache/@commander-js/extra-typings@15.0.0@@@1/index.js'\n\nBun v1.3.14 (Linux x64)\n",
+    "timestamp": "2026-06-28T23:41:35+08:00"
+  }
+]

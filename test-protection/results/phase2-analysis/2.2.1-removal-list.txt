@@ -1,0 +1,64 @@
+=== 2.2.1 制定移除清单 ===
+创建时间: 2026年 06月 29日 星期一 00:49:14 CST
+基于依赖分析结果
+
+# 🟢 可安全移除列表 (低风险)
+
+## 第一阶段移除 (无依赖，可立即移除)
+### 1. 桌面应用组件
+- **目录**: desktop/ (9.2M)
+  - desktop/src/ - React UI组件
+  - desktop/electron/ - Electron主进程
+  - desktop/package.json - 桌面应用配置
+- **文件**: preload.ts - Electron预加载脚本
+- **相关目录** (如果存在):
+  - src/components/desktop/ - 桌面UI组件
+  - src/commands/desktop/ - 桌面相关命令
+
+### 2. 适配器系统
+- **目录**: adapters/ (868K)
+  - adapters/telegram/ - Telegram机器人适配器
+  - adapters/wechat/ - 微信适配器  
+  - adapters/feishu/ - 飞书适配器
+  - adapters/dingtalk/ - 钉钉适配器
+  - adapters/whatsapp/ - WhatsApp适配器
+  - adapters/common/ - 适配器公共代码
+
+### 3. 文档系统
+- **目录**: docs/ (100M)
+  - 保留: docs/README.md (最小文档)
+  - 移除: docs/ 下的所有其他内容
+
+## 第二阶段移除 (需要验证依赖)
+
+### 4. 非核心工具和服务
+**需要进一步评估**:
+- src/assistant/ - Agent助手相关 (需要检查技能系统依赖)
+- src/bridge/ - 桥接通信 (需要检查依赖)
+- src/coordinator/ - 协调器 (需要检查依赖)
+- src/buddy/ - 协作者系统 (需要检查依赖)
+
+### 5. 可选服务模块
+**可能需要存根实现**:
+- src/services/analytics/ - 分析服务 (可创建存根)
+- src/services/api/ - API服务 (需要评估)
+- src/services/oauth/ - OAuth认证 (需要评估)
+
+### 6. 复杂构建脚本
+- scripts/quality-gate/ - 复杂的质量检查脚本
+- scripts/pr/ - PR检查脚本
+- 非核心的构建和打包脚本
+
+## 移除顺序建议
+1. desktop/ (阶段3.1)
+2. adapters/ (阶段3.2)
+3. docs/ (阶段3.3)
+4. 非核心工具 (阶段3.4)
+5. 可选服务 (阶段3.5)
+6. 复杂脚本 (阶段3.6)
+
+## 风险控制
+- 按顺序移除，每次移除后运行测试验证
+- 保持可回滚的提交历史
+- 使用测试保护框架监控功能完整性
+
