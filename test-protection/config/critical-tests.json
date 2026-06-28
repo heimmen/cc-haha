@@ -1,0 +1,129 @@
+{
+  "criticalTests": {
+    "cliStartup": {
+      "description": "CLI启动和基础功能测试",
+      "tests": [
+        {
+          "name": "cli-version",
+          "command": "./bin/claude-haha --version",
+          "expectedOutput": "999.0.0-local",
+          "type": "cli"
+        },
+        {
+          "name": "cli-help",
+          "command": "./bin/claude-haha --help",
+          "expectedContains": ["Usage:", "Options:"],
+          "type": "cli"
+        },
+        {
+          "name": "cli-headless",
+          "command": "./bin/claude-haha --headless --print 'test'",
+          "expectedStatus": 0,
+          "type": "cli"
+        }
+      ]
+    },
+    "coreTools": {
+      "description": "核心工具系统测试",
+      "tests": [
+        {
+          "name": "bash-permissions-test",
+          "testFile": "src/tools/BashTool/bashPermissions.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "agent-tools-test",
+          "testFile": "src/tools/AgentTool/builtInAgents.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "agent-utils-test",
+          "testFile": "src/tools/AgentTool/agentToolUtils.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "web-fetch-test",
+          "testFile": "src/tools/WebFetchTool/utils.test.ts",
+          "type": "unit"
+        }
+      ]
+    },
+    "commands": {
+      "description": "命令系统测试",
+      "tests": [
+        {
+          "name": "headless-command-test",
+          "testFile": "src/commands/headless.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "agent-command-test",
+          "testFile": "src/commands/agent.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "goal-command-test",
+          "testFile": "src/commands/goal/goal.test.tsx",
+          "type": "unit"
+        }
+      ]
+    },
+    "utils": {
+      "description": "工具链核心测试",
+      "tests": [
+        {
+          "name": "shell-command-test",
+          "testFile": "src/utils/ShellCommand.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "terminal-env-test",
+          "testFile": "src/utils/terminalShellEnvironment.test.ts",
+          "type": "unit"
+        },
+        {
+          "name": "structured-io-test",
+          "testFile": "src/cli/__tests__/structuredIO.test.ts",
+          "type": "unit"
+        }
+      ]
+    },
+    "skillsSystem": {
+      "description": "技能系统功能测试",
+      "tests": [
+        {
+          "name": "skills-directory-check",
+          "command": "test -d src/skills && echo '技能目录存在' || echo '技能目录缺失'",
+          "expectedOutput": "技能目录存在",
+          "type": "integration"
+        },
+        {
+          "name": "mcp-directory-check",
+          "command": "test -d src/services/mcp && echo 'MCP目录存在' || echo 'MCP目录缺失'",
+          "expectedOutput": "MCP目录存在",
+          "type": "integration"
+        }
+      ]
+    }
+  },
+  "integrationTests": [
+    {
+      "name": "file-operations-chain",
+      "description": "文件操作工具链集成测试",
+      "script": "test-suites/integration/file-operations.test.ts",
+      "status": "todo"
+    },
+    {
+      "name": "skill-loading",
+      "description": "技能系统加载测试",
+      "script": "test-suites/skills/loadSkillsDir.test.ts",
+      "status": "todo"
+    },
+    {
+      "name": "mcp-protocol",
+      "description": "MCP协议测试",
+      "script": "test-suites/mcp/client.test.ts",
+      "status": "todo"
+    }
+  ]
+}

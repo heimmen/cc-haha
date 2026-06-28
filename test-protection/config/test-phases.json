@@ -1,0 +1,63 @@
+{
+  "phases": [
+    {
+      "id": "phase-0",
+      "name": "baseline",
+      "description": "精简前基线测试",
+      "criticalTestGroups": ["cliStartup", "coreTools", "commands", "utils", "skillsSystem"],
+      "verificationSteps": [
+        "收集所有核心测试基线",
+        "记录CLI启动性能",
+        "保存测试覆盖率数据"
+      ],
+      "expectedOutcome": "所有测试通过，建立可比较的基线"
+    },
+    {
+      "id": "phase-1",
+      "name": "desktop-removed",
+      "description": "移除桌面组件",
+      "criticalTestGroups": ["cliStartup", "coreTools", "skillsSystem"],
+      "verificationSteps": [
+        "验证无桌面相关导入错误",
+        "测试CLI启动正常",
+        "运行核心工具测试",
+        "检查技能系统完整性"
+      ],
+      "expectedOutcome": "核心功能正常，桌面相关组件完全移除"
+    },
+    {
+      "id": "phase-2",
+      "name": "adapters-removed",
+      "description": "移除适配器系统",
+      "criticalTestGroups": ["cliStartup", "commands", "coreTools", "skillsSystem"],
+      "verificationSteps": [
+        "验证无适配器相关导入错误",
+        "测试命令系统",
+        "运行Agent工具测试",
+        "验证MCP支持完整"
+      ],
+      "expectedOutcome": "命令和工具系统正常，适配器完全移除"
+    },
+    {
+      "id": "phase-3",
+      "name": "cli-simplified",
+      "description": "简化CLI入口",
+      "criticalTestGroups": ["cliStartup", "coreTools", "commands", "utils", "skillsSystem"],
+      "verificationSteps": [
+        "测试简化CLI入口启动",
+        "运行完整核心测试套件",
+        "验证技能系统功能",
+        "检查性能基准"
+      ],
+      "expectedOutcome": "CLI简化完成，所有核心功能正常"
+    }
+  ],
+  "testSettings": {
+    "bunTestArgs": "--bail --timeout 30000",
+    "coverageThreshold": 70,
+    "performanceThreshold": {
+      "startupTime": 5000,
+      "testExecutionTime": 30000
+    }
+  }
+}
