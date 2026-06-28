@@ -332,6 +332,9 @@ EOF
 main() {
     echo "开始收集CLI核心功能测试基线..."
 
+    # 设置PATH包含用户本地安装的bun
+    export PATH="$HOME/.bun/bin:$PATH"
+
     # 检查依赖
     command -v jq >/dev/null 2>&1 || { echo "错误: 需要安装 jq 工具"; exit 1; }
     command -v bun >/dev/null 2>&1 || { echo "错误: 需要安装 bun 运行时"; exit 1; }
