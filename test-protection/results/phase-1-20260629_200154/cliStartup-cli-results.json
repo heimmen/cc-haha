@@ -1,0 +1,31 @@
+[
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___version_",
+    "command": "./bin/claude-haha --version",
+    "exitCode": 1,
+    "duration": .020578729,
+    "output": "\u001b[31merror\u001b[0m\u001b[2m: \u001b[0m\u001b[1mpreload not found \"./preload.ts\"\u001b[0m\n",
+    "timestamp": "2026-06-29T20:01:54+08:00"
+  }
+,
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___help_",
+    "command": "./bin/claude-haha --help",
+    "exitCode": 1,
+    "duration": .020541063,
+    "output": "\u001b[31merror\u001b[0m\u001b[2m: \u001b[0m\u001b[1mpreload not found \"./preload.ts\"\u001b[0m\n",
+    "timestamp": "2026-06-29T20:01:54+08:00"
+  }
+,
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___headless___print__test__",
+    "command": "./bin/claude-haha --headless --print 'test'",
+    "exitCode": 1,
+    "duration": .023887978,
+    "output": "\u001b[31merror\u001b[0m\u001b[2m: \u001b[0m\u001b[1mpreload not found \"./preload.ts\"\u001b[0m\n",
+    "timestamp": "2026-06-29T20:01:54+08:00"
+  }
+]

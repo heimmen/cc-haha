@@ -1,18 +1,10 @@
 /**
  * Desktop UI Preferences REST API
  *
- * GET  /api/desktop-ui/preferences          — read cc-haha UI preferences
- * PUT  /api/desktop-ui/preferences/sidebar  — persist sidebar project preferences
- * PUT  /api/desktop-ui/preferences/profile  — persist local profile preferences
- * GET  /api/desktop-ui/preferences/profile/avatar — read local profile avatar
- * PUT  /api/desktop-ui/preferences/profile/avatar — persist local profile avatar
- * DELETE /api/desktop-ui/preferences/profile/avatar — reset local profile avatar
  */
 
 import { ApiError, errorResponse } from '../middleware/errorHandler.js'
-import { DesktopUiPreferencesService } from '../services/desktopUiPreferencesService.js'
 
-const desktopUiPreferencesService = new DesktopUiPreferencesService()
 
 export async function handleDesktopUiApi(
   req: Request,
@@ -31,7 +23,6 @@ export async function handleDesktopUiApi(
 
     if (detail === undefined) {
       if (req.method !== 'GET') throw methodNotAllowed(req.method)
-      return Response.json(await desktopUiPreferencesService.readPreferences())
     }
 
     if (detail === 'sidebar') {
@@ -39,7 +30,6 @@ export async function handleDesktopUiApi(
       const body = await parseJsonBody(req)
       return Response.json({
         ok: true,
-        preferences: await desktopUiPreferencesService.updateSidebarPreferences(body),
       })
     }
 
@@ -51,13 +41,11 @@ export async function handleDesktopUiApi(
         const body = await parseJsonBody(req)
         return Response.json({
           ok: true,
-          preferences: await desktopUiPreferencesService.updateProfilePreferences(body),
         })
       }
 
       if (action === 'avatar') {
         if (req.method === 'GET') {
-          const avatar = await desktopUiPreferencesService.readProfileAvatar()
           if (!avatar) {
             throw ApiError.notFound('Profile avatar is not configured')
           }
@@ -73,7 +61,6 @@ export async function handleDesktopUiApi(
           const bytes = new Uint8Array(await req.arrayBuffer())
           return Response.json({
             ok: true,
-            preferences: await desktopUiPreferencesService.updateProfileAvatar(
               bytes,
               req.headers.get('Content-Type'),
             ),
@@ -83,7 +70,6 @@ export async function handleDesktopUiApi(
         if (req.method === 'DELETE') {
           return Response.json({
             ok: true,
-            preferences: await desktopUiPreferencesService.clearProfileAvatar(),
           })
         }
 

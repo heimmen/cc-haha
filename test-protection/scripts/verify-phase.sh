@@ -26,6 +26,9 @@ show_usage() {
 
 # 检查依赖
 check_dependencies() {
+    # 设置PATH包含用户本地安装的bun
+    export PATH="$HOME/.bun/bin:$PATH"
+
     local missing_deps=()
 
     for dep in jq bun; do

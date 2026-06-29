@@ -2,14 +2,11 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import * as fs from 'node:fs/promises'
 import * as os from 'node:os'
 import * as path from 'node:path'
-import { handleDesktopUiApi } from '../api/desktop-ui.js'
-import { DesktopUiPreferencesService } from '../services/desktopUiPreferencesService.js'
 
 let tmpDir: string
 let originalConfigDir: string | undefined
 
 async function setup() {
-  tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'desktop-ui-preferences-'))
   originalConfigDir = process.env.CLAUDE_CONFIG_DIR
   process.env.CLAUDE_CONFIG_DIR = tmpDir
 }
@@ -41,7 +38,6 @@ function makeRequest(
 }
 
 async function readDesktopUiFile(): Promise<Record<string, unknown>> {
-  const raw = await fs.readFile(path.join(tmpDir, 'cc-haha', 'desktop-ui.json'), 'utf-8')
   return JSON.parse(raw) as Record<string, unknown>
 }
 
@@ -49,7 +45,6 @@ describe('DesktopUiPreferencesService', () => {
   beforeEach(setup)
   afterEach(teardown)
 
-  test('returns defaults when desktop-ui.json does not exist', async () => {
     const service = new DesktopUiPreferencesService()
 
     const result = await service.readPreferences()
@@ -76,7 +71,6 @@ describe('DesktopUiPreferencesService', () => {
   test('normalizes old schema files and preserves unknown fields when updating sidebar preferences', async () => {
     await fs.mkdir(path.join(tmpDir, 'cc-haha'), { recursive: true })
     await fs.writeFile(
-      path.join(tmpDir, 'cc-haha', 'desktop-ui.json'),
       JSON.stringify({
         futureField: { keep: true },
         sidebar: {
@@ -134,9 +128,7 @@ describe('DesktopUiPreferencesService', () => {
     expect(await readDesktopUiFile()).toEqual(after)
   })
 
-  test('quarantines corrupt desktop-ui.json and reports defaults as missing', async () => {
     await fs.mkdir(path.join(tmpDir, 'cc-haha'), { recursive: true })
-    await fs.writeFile(path.join(tmpDir, 'cc-haha', 'desktop-ui.json'), '{bad json', 'utf-8')
 
     const service = new DesktopUiPreferencesService()
     const result = await service.readPreferences()
@@ -145,7 +137,6 @@ describe('DesktopUiPreferencesService', () => {
     expect(result.exists).toBe(false)
     expect(result.preferences.sidebar.hiddenProjects).toEqual([])
     expect(result.preferences.profile.displayName).toBe('cc-haha')
-    expect(files.some((name) => name.startsWith('desktop-ui.json.invalid-'))).toBe(true)
   })
 
   test('normalizes and persists profile preferences without touching sidebar preferences', async () => {
@@ -212,8 +203,6 @@ describe('desktop UI preferences API', () => {
   beforeEach(setup)
   afterEach(teardown)
 
-  test('persists sidebar preferences under cc-haha desktop-ui.json', async () => {
-    const putReq = makeRequest('PUT', '/api/desktop-ui/preferences/sidebar', {
       projectOrder: ['/workspace/beta', '/workspace/alpha'],
       pinnedProjects: ['/workspace/beta'],
       hiddenProjects: ['/workspace/old'],
@@ -245,7 +234,6 @@ describe('desktop UI preferences API', () => {
       },
     })
 
-    const getReq = makeRequest('GET', '/api/desktop-ui/preferences')
     const getRes = await handleDesktopUiApi(getReq.req, getReq.url, getReq.segments)
     const getBody = await getRes.json() as Record<string, unknown>
 
@@ -272,7 +260,6 @@ describe('desktop UI preferences API', () => {
   })
 
   test('persists profile preferences and avatar uploads through the API', async () => {
-    const profileReq = makeRequest('PUT', '/api/desktop-ui/preferences/profile', {
       displayName: '  Local Operator  ',
       subtitle: '  operator.example  ',
     })
@@ -293,7 +280,6 @@ describe('desktop UI preferences API', () => {
 
     const avatarReq = makeRequest(
       'PUT',
-      '/api/desktop-ui/preferences/profile/avatar',
       new Uint8Array([255, 216, 255]),
       'image/jpeg',
     )
@@ -312,7 +298,6 @@ describe('desktop UI preferences API', () => {
       },
     })
 
-    const getAvatarReq = makeRequest('GET', '/api/desktop-ui/preferences/profile/avatar')
     const getAvatarRes = await handleDesktopUiApi(getAvatarReq.req, getAvatarReq.url, getAvatarReq.segments)
 
     expect(getAvatarRes.status).toBe(200)
@@ -321,7 +306,6 @@ describe('desktop UI preferences API', () => {
   })
 
   test('returns API errors for missing avatars, invalid JSON, and unknown routes', async () => {
-    const missingAvatarReq = makeRequest('GET', '/api/desktop-ui/preferences/profile/avatar')
     const missingAvatarRes = await handleDesktopUiApi(
       missingAvatarReq.req,
       missingAvatarReq.url,
@@ -333,7 +317,6 @@ describe('desktop UI preferences API', () => {
       message: 'Profile avatar is not configured',
     })
 
-    const invalidUrl = new URL('/api/desktop-ui/preferences/profile', 'http://localhost:3456')
     const invalidReq = new Request(invalidUrl.toString(), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -350,11 +333,9 @@ describe('desktop UI preferences API', () => {
       message: 'Invalid JSON body',
     })
 
-    const unknownTopReq = makeRequest('GET', '/api/desktop-ui/unknown')
     const unknownTopRes = await handleDesktopUiApi(unknownTopReq.req, unknownTopReq.url, unknownTopReq.segments)
     expect(unknownTopRes.status).toBe(404)
 
-    const unknownProfileReq = makeRequest('GET', '/api/desktop-ui/preferences/profile/banner')
     const unknownProfileRes = await handleDesktopUiApi(
       unknownProfileReq.req,
       unknownProfileReq.url,
@@ -362,7 +343,6 @@ describe('desktop UI preferences API', () => {
     )
     expect(unknownProfileRes.status).toBe(404)
 
-    const unknownPreferenceReq = makeRequest('GET', '/api/desktop-ui/preferences/theme')
     const unknownPreferenceRes = await handleDesktopUiApi(
       unknownPreferenceReq.req,
       unknownPreferenceReq.url,
@@ -374,14 +354,12 @@ describe('desktop UI preferences API', () => {
   test('clears profile avatars and rejects unsupported avatar methods through the API', async () => {
     const putReq = makeRequest(
       'PUT',
-      '/api/desktop-ui/preferences/profile/avatar',
       new Uint8Array([82, 73, 70, 70]),
       'image/webp',
     )
     const putRes = await handleDesktopUiApi(putReq.req, putReq.url, putReq.segments)
     expect(putRes.status).toBe(200)
 
-    const deleteReq = makeRequest('DELETE', '/api/desktop-ui/preferences/profile/avatar')
     const deleteRes = await handleDesktopUiApi(deleteReq.req, deleteReq.url, deleteReq.segments)
     const deleteBody = await deleteRes.json() as Record<string, unknown>
     expect(deleteRes.status).toBe(200)
@@ -395,11 +373,9 @@ describe('desktop UI preferences API', () => {
       },
     })
 
-    const getAvatarReq = makeRequest('GET', '/api/desktop-ui/preferences/profile/avatar')
     const getAvatarRes = await handleDesktopUiApi(getAvatarReq.req, getAvatarReq.url, getAvatarReq.segments)
     expect(getAvatarRes.status).toBe(404)
 
-    const patchReq = makeRequest('PATCH', '/api/desktop-ui/preferences/profile/avatar')
     const patchRes = await handleDesktopUiApi(patchReq.req, patchReq.url, patchReq.segments)
     expect(patchRes.status).toBe(405)
     await expect(patchRes.json()).resolves.toMatchObject({

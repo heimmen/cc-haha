@@ -1,0 +1,1 @@
+[0m[31merror[0m[2m:[0m unsupported reporter format 'json'. Available options: 'junit' (for XML test results), 'dots'

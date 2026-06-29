@@ -1,0 +1,46 @@
+=== 批量清理桌面相关导入 ===
+清理时间: 2026年 06月 29日 星期一 19:58:53 CST
+
+清理文件: src/components/DesktopHandoff.tsx
+  清理前有 6 处桌面引用
+  ⚠ 仍有 4 处桌面引用需要手动清理
+
+清理文件: src/server/index.ts
+  清理前有 4 处桌面引用
+  ⚠ 仍有 3 处桌面引用需要手动清理
+
+清理文件: src/server/router.ts
+  清理前有 2 处桌面引用
+  ⚠ 仍有 0
+0 处桌面引用需要手动清理
+
+清理文件: src/server/api/desktop-ui.ts
+  清理前有 17 处桌面引用
+  ⚠ 仍有 3 处桌面引用需要手动清理
+
+清理文件: src/server/__tests__/desktop-ui-preferences.test.ts
+  清理前有 25 处桌面引用
+  ⚠ 仍有 1 处桌面引用需要手动清理
+
+清理文件: src/server/services/desktopCliLauncherService.ts
+  清理前有 1 处桌面引用
+  ⚠ 仍有 0
+0 处桌面引用需要手动清理
+
+清理文件: src/server/api/settings.ts
+  清理前有 1 处桌面引用
+  ⚠ 仍有 0
+0 处桌面引用需要手动清理
+
+清理文件: src/utils/shell/bashProvider.ts
+  清理前有 1 处桌面引用
+  ⚠ 仍有 0
+0 处桌面引用需要手动清理
+
+=== 批量清理完成 ===
+清理日志已保存到: desktop-cleanup-20260629_195853.log
+
+=== 最终检查 ===
+检查所有代码中的桌面引用...
+⚠ 仍有桌面引用需要清理:
+src/commands.ts.backup:import desktop from './commands/desktop/index.js'

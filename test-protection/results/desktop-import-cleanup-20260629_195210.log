@@ -1,0 +1,8 @@
+桌面导入清理日志
+清理时间: 2026年 06月 29日 星期一 19:52:10 CST
+
+1. 处理 src/commands.ts...
+  发现导入: import desktop from './commands/desktop/index.js'
+  处理中...
+  警告: 文件中仍有桌面相关引用，需要进一步检查
+
