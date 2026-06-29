@@ -1,0 +1,31 @@
+[
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___version_",
+    "command": "./bin/claude-haha --version",
+    "exitCode": 1,
+    "duration": .021184390,
+    "output": "error: preload not found \"./preload.ts\"\n",
+    "timestamp": "2026-06-29T22:37:27+08:00"
+  }
+,
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___help_",
+    "command": "./bin/claude-haha --help",
+    "exitCode": 1,
+    "duration": .020892363,
+    "output": "error: preload not found \"./preload.ts\"\n",
+    "timestamp": "2026-06-29T22:37:27+08:00"
+  }
+,
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___headless___print__test__",
+    "command": "./bin/claude-haha --headless --print 'test'",
+    "exitCode": 1,
+    "duration": .021382830,
+    "output": "error: preload not found \"./preload.ts\"\n",
+    "timestamp": "2026-06-29T22:37:27+08:00"
+  }
+]
