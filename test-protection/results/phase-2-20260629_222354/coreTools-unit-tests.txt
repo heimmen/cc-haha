@@ -1,0 +1,4 @@
+src/tools/BashTool/bashPermissions.test.ts
+src/tools/AgentTool/builtInAgents.test.ts
+src/tools/AgentTool/agentToolUtils.test.ts
+src/tools/WebFetchTool/utils.test.ts

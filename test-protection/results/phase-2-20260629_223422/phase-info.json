@@ -1,0 +1,18 @@
+{
+  "phase": {
+    "id": "phase-2",
+    "name": "adapters-removed",
+    "description": "移除适配器系统"
+  },
+  "timestamp": "2026-06-29T22:34:22+08:00",
+  "system": {
+    "os": "Linux",
+    "kernel": "6.8.0-79-generic",
+    "architecture": "x86_64"
+  },
+  "git": {
+    "branch": "simplify-cli-with-skills",
+    "commit": "6bfea4f6",
+    "status": "2 个未提交文件"
+  }
+}

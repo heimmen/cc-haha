@@ -1,0 +1,3 @@
+src/commands/headless.test.ts
+src/commands/agent.test.ts
+src/commands/goal/goal.test.tsx

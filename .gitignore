@@ -42,7 +42,6 @@ desktop/brand-assets/
 .claude/
 
 # Superpowers plans & specs (local only)
-docs/superpowers/
 .superpowers/
 
 # Temp server/web logs
@@ -64,9 +63,7 @@ credentials*.json
 # Temp markdown snapshots
 sidebar-snapshot.md
 
-# VitePress
-docs/.vitepress/dist
-docs/.vitepress/cache
+# Python cache
 runtime/__pycache__
 
 # IDE
