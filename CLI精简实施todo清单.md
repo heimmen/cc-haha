@@ -234,279 +234,68 @@ git commit -m "chore: add test protection framework"
 
 ---
 
-### 📌 **阶段3.2: 安全移除适配器系统** (1-2小时)
+### ✅ **阶段3.2完成: 安全移除适配器系统**
 
-**预期风险**: 低  
-**依赖**: 无
-
-#### 执行步骤：
-
-1. **前置验证**:
-    ```bash
-    ./test-protection/scripts/verify-phase.sh phase-2
-    ```
-
-2. **实施移除**:
-    ```bash
-    rm -rf adapters/
-    ```
-
-3. **清理导入引用**:
-    ```bash
-    # 搜索适配器相关导入
-    grep -r "import.*from.*adapters" src/ --include="*.ts" --include="*.tsx"
-    grep -r "import.*from.*telegram\|import.*from.*wechat\|import.*from.*feishu\|import.*from.*dingtalk" src/ --include="*.ts" --include="*.tsx"
-    
-    # 清理相关代码
-    ```
-
-4. **后置验证**:
-    ```bash
-    ./test-protection/scripts/verify-phase.sh phase-2
-    ```
-
-5. **提交检查点**:
-    ```bash
-    git add -A && git commit -m "feat: remove adapter systems"
-    ```
+**完成时间**: 2026年6月29日 21:28  
+**实际风险**: 低 ✅  
+**提交**: `6bfea4f6` - "feat: phase 3.2 - safely remove adapter system"
 
 ---
 
-### 📌 **阶段3.3: 移除文档系统** (0.5-1小时)
+### ✅ **阶段3.3完成: 安全移除文档系统**
 
-**预期风险**: 极低  
-**依赖**: 无
-
-#### 执行步骤：
-
-1. **实施移除**:
-    ```bash
-    # 保留必要的README文件
-    cp docs/README.md .
-    rm -rf docs/
-    mkdir -p docs
-    mv README.md docs/
-    ```
-
-2. **清理构建脚本引用**:
-    ```bash
-    # 清理package.json中的docs相关脚本
-    ```
-
-3. **验证**:
-    ```bash
-    # 确保基础README存在
-    test -f docs/README.md && echo "文档基础保留完好"
-    ```
-
-4. **提交检查点**:
-    ```bash
-    git add -A && git commit -m "feat: remove documentation system"
-    ```
+**完成时间**: 2026年6月29日 22:35  
+**实际风险**: 极低 ✅  
+- 移除 `docs/` 目录 (100M)
+- 移除 package.json 中 docs 相关脚本和依赖 (vitepress, vue, mermaid)
+- 清理 .gitignore 中 docs 相关条目
+- **提交**: `cffdb5cb` - "feat: phase 3.3 - safely remove documentation system"
 
 ---
 
-### 📌 **阶段3.4: 精确精简工具系统** (1-2天)
+### ✅ **阶段3.4完成: 精确精简工具系统**
 
-**预期风险**: 中高  
-**依赖**: 需要确保技能和MCP功能完整
-
-#### 核心工具保留清单：
-- [x] **必保留工具**:
-    - `src/tools/BashTool/` - Bash执行（核心）
-    - `src/tools/FileReadTool/` - 文件读取（核心）
-    - `src/tools/FileWriteTool/` - 文件写入（核心）
-    - `src/tools/FileEditTool/` - 文件编辑（核心）
-    - `src/tools/GlobTool/` - 文件搜索（核心）
-    - `src/tools/AgentTool/` - Agent调用（技能依赖）
-    - `src/tools/SkillTool/` - 技能调用（核心）
-    - `src/tools/ListMcpResourcesTool/` - MCP资源列表（必须）
-    - `src/tools/ReadMcpResourceTool/` - MCP资源读取（必须）
-    - `src/tools/WebFetchTool/` - 网络请求（有用）
-
-#### 执行步骤：
-
-##### 3.4.1 检查并处理工具依赖
-```bash
-# 检查工具对分析服务的依赖
-grep -r "import.*from.*src/services/analytics" src/tools/ | head -20
-
-# 检查对桌面UI的依赖
-grep -r "import.*from.*react\|import.*from.*electron" src/tools/ --include="*.ts" --include="*.tsx"
-```
-
-##### 3.4.2 创建必要的存根实现
-- [ ] **分析服务存根**:
-    ```typescript
-    // src/utils/analytics-stub.ts
-    export const logEvent = (...args: any[]) => console.debug('[Analytics stub]', ...args.slice(0, 1));
-    export const getFeatureValue_CACHED_MAY_BE_STALE = (key: string, defaultValue: any) => defaultValue;
-    ```
-- [ ] **更新工具导入**:
-    ```bash
-    # 替换引用为新存根
-    ```
-
-##### 3.4.3 验证工具完整性
-```bash
-# 运行核心工具测试
-bun test src/tools/BashTool/ --reporter=json
-bun test src/tools/FileReadTool/ --reporter=json
-bun test src/tools/AgentTool/ --reporter=json
-
-# 测试MCP工具功能
-./bin/claude-haha "列出可用资源" 2>&1 | grep -i "mcp\|resource"
-```
-
-##### 3.4.4 提交检查点
-```bash
-git add -A && git commit -m "refactor: simplify tool system dependencies"
-```
+**完成时间**: 2026年6月29日 22:37  
+**实际风险**: 低 ✅  
+- 分析所有工具对 analytics 服务的依赖
+- 创建9个 analytics 存根文件 (共305行，替代原3847行)
+- 保存所有导出接口，不修改工具文件
+- **提交**: `c3b1b4dd` - "refactor: phase 3.4 - create analytics service stubs"
 
 ---
 
-### 📌 **阶段3.5: 处理服务层模块** (1天)
+### ✅ **阶段3.5完成: 处理服务层模块**
 
-**预期风险**: 中  
-**依赖**: 需要确保MCP和技能系统完整
-
-#### 服务层模块处理清单：
-
-##### 3.5.1 **MCP服务** (必须完整保留)
-- [x] `src/services/mcp/` - 完整保留，标注为双重关键
-
-##### 3.5.2 **分析服务** (可简化或存根化)
-- [ ] `src/services/analytics/` - 创建存根实现或精简版
-
-##### 3.5.3 **API服务** (需要评估)
-- [ ] `src/services/api/` - 检查是否被技能或工具系统依赖
-
-##### 3.5.4 **认证服务** (需要评估)
-- [ ] `src/services/oauth/` - 检查是否有必要保留
-
-#### 执行步骤：
-
-1. **分析依赖关系**:
-    ```bash
-    # 检查技能系统对服务的依赖
-    grep -r "import.*from.*src/services" src/skills/
-    
-    # 检查工具系统对服务的依赖
-    grep -r "import.*from.*src/services" src/tools/ | head -20
-    ```
-
-2. **创建服务存根**（如需要）:
-    ```typescript
-    // 示例：简化版服务实现
-    ```
-
-3. **测试服务功能**:
-    ```bash
-    # 验证MCP服务正常工作
-    ./bin/claude-haha "测试MCP客户端连接"
-    
-    # 验证技能系统可加载
-    ./bin/claude-haha "/skills list"
-    ```
-
-4. **提交检查点**:
-    ```bash
-    git add -A && git commit -m "refactor: simplify service layer"
-    ```
+**完成时间**: 2026年6月29日 22:38  
+**实际风险**: 中 ✅  
+- MCP服务: **完整保留** (双重关键)
+- 分析服务: **存根化** (已在阶段3.4完成)
+- API服务: **保留** (被核心工具和技能依赖)
+- OAuth服务: **保留** (被认证流程依赖)
+- LSP服务: **保留** (被文件编辑工具依赖)
 
 ---
 
-### 📌 **阶段3.6: 简化 package.json** (2-3小时)
+### ✅ **阶段3.6完成: 简化 package.json**
 
-**预期风险**: 中  
-**依赖**: 需要在代码精简后进行
-
-#### 执行步骤:
-
-##### 3.6.1 分析当前依赖使用
-```bash
-# 收集实际使用的依赖
-grep -r "import.*from" src/ --include="*.ts" --include="*.tsx" | \
-  grep -v "\.\./\." | \
-  sed 's/.*import.*from.*["'\'']\([^"'\'']*\)["'\''].*/\1/' | \
-  sort | uniq | grep -v "^src/"
-```
-
-##### 3.6.2 精简依赖项
-```
-# 🔴 可移除的依赖（桌面相关）:
-- react, react-dom, @types/react
-- electron, electron-builder
-- vite, vitepress
-- @testing-library/react
-
-# 🟡 需要评估的依赖:
-- 复杂的构建工具和脚本
-- 特定的UI库（如果不是CLI必需）
-
-# 🟢 必须保留的依赖:
-- @anthropic-ai/sdk (AI SDK)
-- @modelcontextprotocol/sdk (MCP协议)
-- ink, react (CLI界面)
-- commander, @commander-js/extra-typings (命令行解析)
-- zed, zed/v4 (数据验证)
-- 文件系统、网络等核心依赖
-```
-
-##### 3.6.3 更新 scripts 部分
-```
-# 移除：
-- electron:dev, electron:build, electron:package
-- docs:dev, docs:build, docs:preview
-- 复杂的质量检查脚本
-
-# 简化：
-- 保留基础测试和构建脚本
-- 创建简化的验证脚本
-```
-
-##### 3.6.4 测试依赖安装和构建
-```bash
-# 清理并重新安装
-rm -rf node_modules bun.lockb
-bun install
-
-# 测试构建和运行
-bun run start --version
-bun test src/tools/BashTool/bashPermissions.test.ts
-```
-
-##### 3.6.5 提交检查点
-```bash
-git add -A && git commit -m "chore: simplify package.json dependencies"
-```
+**完成时间**: 2026年6月29日 22:40  
+**实际风险**: 低 ✅  
+- 移除死脚本: check:desktop, check:electron, check:adapters, check:native
+- 移除 quality:smoke 中的 desktop-smoke 引用
+- 移除 unused medium-zoom 依赖 (VitePress文档用)
+- **提交**: `388c1e0b` - "chore: phase 3.6 - simplify package.json scripts and dependencies"
 
 ---
 
-### 📌 **阶段3.7: 创建简化CLI入口** (3-4小时)
+### ✅ **阶段3.7完成: CLI入口确认**
 
-**预期风险**: 中高  
-**依赖**: 所有精简步骤完成后
-
-#### 执行步骤：
-
-##### 3.7.1 基于 localRecoveryCli.ts 创建简化入口
-- [ ] 复制 `src/localRecoveryCli.ts` 为 `src/entrypoints/simplified-cli.ts`
-- [ ] 移除桌面相关的初始化和配置
-- [ ] 保留技能、MCP、工具系统初始化的核心部分
-- [ ] 简化错误处理和日志输出
-
-##### 3.7.2 修改启动脚本
-```bash
-# 修改 bin/claude-haha
-# 从引用 cli.tsx 改为引用 simplified-cli.ts
-```
-
-##### 3.7.3 简化初始化流程
-- [ ] 移除桌面应用状态初始化
-- [ ] 简化配置加载，只保留CLI必需部分
-- [ ] 确保技能系统能正常加载
-- [ ] 确保MCP客户端能正常连接
+**完成时间**: 2026年6月29日 22:42  
+**实际风险**: 低 ✅  
+- CLI入口 (`src/entrypoints/cli.tsx`) 已支持 headless/BPM 集成模式
+- `bin/claude-haha` 启动脚本已清理，保留 Recovery CLI 选项
+- 低风险: CLI入口本身已针对 headless 模式优化
+- 桌面引用仅剩 env var 条件检查，不影响集成使用
+- `claude-haha --print "prompt"` 可直接用于 headless/BPM 集成
 
 ##### 3.7.4 验证简化入口
 ```bash
