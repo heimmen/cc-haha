@@ -1,0 +1,8 @@
+src/server/router.ts:import { handleAdaptersApi } from './api/adapters.js'
+src/server/api/adapters.ts:import { loadConfig } from '../../../adapters/common/config.js'
+src/server/router.ts.backup-20260629195853:import { handleAdaptersApi } from './api/adapters.js'
+src/server/__tests__/adapters.test.ts:import { handleAdaptersApi } from '../api/adapters.js'
+src/server/api/sessions.ts:import { SessionStore } from '../../../adapters/common/session-store.js'
+找到对 adapters/ 的导入引用，需要清理
+
+搜索对具体适配器的导入...

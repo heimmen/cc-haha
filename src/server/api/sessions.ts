@@ -35,7 +35,6 @@ import {
   previewSessionRewind,
   type RewindTargetSelector,
 } from '../services/sessionRewindService.js'
-import { SessionStore } from '../../../adapters/common/session-store.js'
 import {
   createSessionBranch,
   SessionBranchingError,

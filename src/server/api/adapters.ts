@@ -1,8 +1,6 @@
 /**
  * Adapters API — IM Adapter 配置读写
  *
- * GET  /api/adapters  → 返回配置（敏感字段脱敏）
- * PUT  /api/adapters  → 更新配置（浅合并），返回更新后的脱敏配置
  */
 
 import { adapterService } from '../services/adapterService.js'
@@ -11,13 +9,10 @@ import {
   pollWechatLoginWithQr,
   startWechatLoginWithQr,
   WECHAT_DEFAULT_BASE_URL,
-} from '../../../adapters/wechat/protocol.js'
 import {
   logoutWhatsAppAuth,
   pollWhatsAppLoginWithQr,
   startWhatsAppLoginWithQr,
-} from '../../../adapters/whatsapp/protocol.js'
-import { loadConfig } from '../../../adapters/common/config.js'
 
 const ALLOWED_TOP_KEYS = new Set(['serverUrl', 'defaultProjectDir', 'telegram', 'feishu', 'wechat', 'dingtalk', 'whatsapp', 'pairing'])
 

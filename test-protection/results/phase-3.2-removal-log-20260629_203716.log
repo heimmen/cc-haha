@@ -1,0 +1,12 @@
+适配器移除日志
+开始时间: 2026年 06月 29日 星期一 20:37:16 CST
+
+移除的目录:
+  - common (204K)
+  - dingtalk (80K)
+  - feishu (264K)
+  - telegram (124K)
+  - wechat (64K)
+  - whatsapp (76K)
+  ✅ adapters/ 目录已移除 (868K)
+

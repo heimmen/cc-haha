@@ -2,13 +2,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import * as fs from 'node:fs/promises'
 import * as os from 'node:os'
 import * as path from 'node:path'
-import { handleAdaptersApi } from '../api/adapters.js'
 
 let tmpDir: string
 let originalConfigDir: string | undefined
 
 async function setup() {
-  tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'claude-adapters-test-'))
   originalConfigDir = process.env.CLAUDE_CONFIG_DIR
   process.env.CLAUDE_CONFIG_DIR = tmpDir
 }
@@ -38,7 +36,6 @@ describe('Adapters API', () => {
   afterEach(teardown)
 
   it('masks WeChat bot tokens in GET responses', async () => {
-    const put = makeRequest('PUT', '/api/adapters', {
       wechat: {
         accountId: 'bot-1',
         botToken: 'wechat-secret-token',
@@ -49,7 +46,6 @@ describe('Adapters API', () => {
     })
     expect((await handleAdaptersApi(put.req, put.url, put.segments)).status).toBe(200)
 
-    const get = makeRequest('GET', '/api/adapters')
     const res = await handleAdaptersApi(get.req, get.url, get.segments)
     expect(res.status).toBe(200)
     const json = await res.json() as any
@@ -58,14 +54,12 @@ describe('Adapters API', () => {
   })
 
   it('writes adapter credentials with owner-only permissions', async () => {
-    const put = makeRequest('PUT', '/api/adapters', {
       telegram: {
         botToken: 'telegram-secret-token',
       },
     })
     expect((await handleAdaptersApi(put.req, put.url, put.segments)).status).toBe(200)
 
-    const configPath = path.join(tmpDir, 'adapters.json')
     const stat = await fs.stat(configPath)
     if (process.platform === 'win32') {
       expect(stat.isFile()).toBe(true)
@@ -75,7 +69,6 @@ describe('Adapters API', () => {
   })
 
   it('masks and preserves DingTalk client secrets', async () => {
-    const put = makeRequest('PUT', '/api/adapters', {
       dingtalk: {
         clientId: 'ding-client-1',
         clientSecret: 'dingtalk-client-secret',
@@ -85,7 +78,6 @@ describe('Adapters API', () => {
     })
     expect((await handleAdaptersApi(put.req, put.url, put.segments)).status).toBe(200)
 
-    const get = makeRequest('GET', '/api/adapters')
     const res = await handleAdaptersApi(get.req, get.url, get.segments)
     expect(res.status).toBe(200)
     const json = await res.json() as any
@@ -93,7 +85,6 @@ describe('Adapters API', () => {
     expect(json.dingtalk.clientId).toBe('ding-client-1')
     expect(json.dingtalk.permissionCardTemplateId).toBe('permission-template')
 
-    const maskedPut = makeRequest('PUT', '/api/adapters', {
       dingtalk: {
         clientSecret: json.dingtalk.clientSecret,
         allowedUsers: ['ding-user'],
@@ -101,14 +92,12 @@ describe('Adapters API', () => {
     })
     expect((await handleAdaptersApi(maskedPut.req, maskedPut.url, maskedPut.segments)).status).toBe(200)
 
-    const raw = JSON.parse(await fs.readFile(path.join(tmpDir, 'adapters.json'), 'utf-8')) as any
     expect(raw.dingtalk.clientSecret).toBe('dingtalk-client-secret')
     expect(raw.dingtalk.allowedUsers).toEqual(['ding-user'])
     expect(raw.dingtalk.permissionCardTemplateId).toBe('permission-template')
   })
 
   it('clears WeChat credentials on unbind', async () => {
-    const put = makeRequest('PUT', '/api/adapters', {
       wechat: {
         accountId: 'bot-1',
         botToken: 'wechat-secret-token',
@@ -119,7 +108,6 @@ describe('Adapters API', () => {
     })
     await handleAdaptersApi(put.req, put.url, put.segments)
 
-    const unbind = makeRequest('POST', '/api/adapters/wechat/unbind')
     const res = await handleAdaptersApi(unbind.req, unbind.url, unbind.segments)
     expect(res.status).toBe(200)
     const json = await res.json() as any
@@ -131,7 +119,6 @@ describe('Adapters API', () => {
   })
 
   it('clears DingTalk credentials on unbind', async () => {
-    const put = makeRequest('PUT', '/api/adapters', {
       dingtalk: {
         clientId: 'ding-client-1',
         clientSecret: 'dingtalk-client-secret',
@@ -142,7 +129,6 @@ describe('Adapters API', () => {
     })
     await handleAdaptersApi(put.req, put.url, put.segments)
 
-    const unbind = makeRequest('POST', '/api/adapters/dingtalk/unbind')
     const res = await handleAdaptersApi(unbind.req, unbind.url, unbind.segments)
     expect(res.status).toBe(200)
     const json = await res.json() as any
@@ -157,7 +143,6 @@ describe('Adapters API', () => {
     const authDir = path.join(tmpDir, 'whatsapp-auth', 'default')
     await fs.mkdir(authDir, { recursive: true })
     await fs.writeFile(path.join(authDir, 'creds.json'), '{}')
-    const put = makeRequest('PUT', '/api/adapters', {
       whatsapp: {
         accountJid: '15551234567@s.whatsapp.net',
         authDir,
@@ -167,13 +152,11 @@ describe('Adapters API', () => {
     })
     await handleAdaptersApi(put.req, put.url, put.segments)
 
-    const get = makeRequest('GET', '/api/adapters')
     const getRes = await handleAdaptersApi(get.req, get.url, get.segments)
     const before = await getRes.json() as any
     expect(before.whatsapp.accountJid).toBe('15551234567@s.whatsapp.net')
     expect(before.whatsapp.authDir).toBe(authDir)
 
-    const unbind = makeRequest('POST', '/api/adapters/whatsapp/unbind')
     const res = await handleAdaptersApi(unbind.req, unbind.url, unbind.segments)
     expect(res.status).toBe(200)
     const json = await res.json() as any
