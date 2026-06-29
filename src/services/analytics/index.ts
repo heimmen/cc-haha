@@ -8,6 +8,14 @@
 export type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS = never
 export type AnalyticsMetadata_I_VERIFIED_THIS_IS_PII_TAGGED = never
 
+export function initializeAnalyticsGates(): void {
+  // No-op stub
+}
+
+export function initializeAnalyticsSink(): void {
+  // No-op stub
+}
+
 export function stripProtoFields<V>(
   metadata: Record<string, V>,
 ): Record<string, V> {

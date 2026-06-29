@@ -6,3 +6,7 @@
 export function initDatadog(): void {
   // No-op stub
 }
+
+export function shutdownDatadog(): Promise<void> {
+  return Promise.resolve()
+}

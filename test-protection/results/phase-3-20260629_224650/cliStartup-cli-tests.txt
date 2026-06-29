@@ -1,0 +1,3 @@
+./bin/claude-haha --version
+./bin/claude-haha --help
+./bin/claude-haha --headless --print 'test'

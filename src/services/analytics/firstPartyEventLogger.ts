@@ -12,3 +12,14 @@ export function logGrowthBookExperimentTo1P(
 ): void {
   // No-op stub
 }
+
+export function logEventTo1P(
+  _eventName: string,
+  _metadata: Record<string, unknown>,
+): void {
+  // No-op stub
+}
+
+export function shutdown1PEventLogging(): Promise<void> {
+  return Promise.resolve()
+}

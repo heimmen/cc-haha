@@ -1,0 +1,2 @@
+test -d src/skills && echo '技能目录存在' || echo '技能目录缺失'
+test -d src/services/mcp && echo 'MCP目录存在' || echo 'MCP目录缺失'

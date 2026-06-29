@@ -6,3 +6,7 @@
 export function initAndAttachAnalyticsSink(): void {
   // No-op stub
 }
+
+export function initializeAnalyticsGates(): void {
+  // No-op stub
+}

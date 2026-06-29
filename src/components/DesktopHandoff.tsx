@@ -4,6 +4,7 @@ import type { CommandResultDisplay } from '../commands.js';
 // eslint-disable-next-line custom-rules/prefer-use-keybindings -- raw input for "any key" dismiss and y/n prompt
 import { Box, Text, useInput } from '../ink.js';
 import { openBrowser } from '../utils/browser.js';
+import { getDesktopInstallStatus, openCurrentSessionInDesktop } from '../utils/desktopDeepLink.js';
 import { errorMessage } from '../utils/errors.js';
 import { gracefulShutdown } from '../utils/gracefulShutdown.js';
 import { flushSessionStorage } from '../utils/sessionStorage.js';
@@ -17,11 +18,13 @@ export function getDownloadUrl(): string {
       return 'https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect';
   }
 }
+type DesktopHandoffState = 'checking' | 'prompt-download' | 'flushing' | 'opening' | 'success' | 'error';
 type Props = {
   onDone: (result?: string, options?: {
     display?: CommandResultDisplay;
   }) => void;
 };
+export function DesktopHandoff(t0) {
   const $ = _c(20);
   const {
     onDone
@@ -46,6 +49,7 @@ type Props = {
           });
         } else {
           if (input === "n" || input === "N") {
+            onDone(`The desktop app is required for /desktop. Learn more at ${DESKTOP_DOCS_URL}`, {
               display: "system"
             });
           }

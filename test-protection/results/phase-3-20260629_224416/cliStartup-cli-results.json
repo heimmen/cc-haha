@@ -1,0 +1,31 @@
+[
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___version_",
+    "command": "./bin/claude-haha --version",
+    "exitCode": 0,
+    "duration": .025887831,
+    "output": "999.0.0-local (Claude Code)\n",
+    "timestamp": "2026-06-29T22:44:16+08:00"
+  }
+,
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___help_",
+    "command": "./bin/claude-haha --help",
+    "exitCode": 1,
+    "duration": 1.061257451,
+    "output": "50 |             });\n                  ^\nerror: Unexpected )\n    at /home/liuchong/git/cliu-cc-haha/src/components/DesktopHandoff.tsx:50:14\n\nBun v1.3.14 (Linux x64)\n",
+    "timestamp": "2026-06-29T22:44:17+08:00"
+  }
+,
+  {
+    "group": "cliStartup",
+    "name": "__bin_claude_haha___headless___print__test__",
+    "command": "./bin/claude-haha --headless --print 'test'",
+    "exitCode": 1,
+    "duration": 1.032507346,
+    "output": "50 |             });\n                  ^\nerror: Unexpected )\n    at /home/liuchong/git/cliu-cc-haha/src/components/DesktopHandoff.tsx:50:14\n\nBun v1.3.14 (Linux x64)\n",
+    "timestamp": "2026-06-29T22:44:18+08:00"
+  }
+]

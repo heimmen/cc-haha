@@ -6,3 +6,7 @@
 export function isFeedbackSurveyDisabled(): boolean {
   return false
 }
+
+export function isAnalyticsDisabled(): boolean {
+  return true
+}
