@@ -24,6 +24,7 @@ import {
 import { windowsPathToPosixPath } from '../windowsPaths.js'
 import { getWslInteropEnvironmentOverrides } from './wslInterop.js'
 import type { ShellProvider } from './shellProvider.js'
+import { resolveClaudeCliLauncher } from '../desktopBundledCli.js'
 
 /**
  * Returns a shell command to disable extended glob patterns for security.
