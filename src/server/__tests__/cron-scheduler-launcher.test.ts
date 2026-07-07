@@ -23,6 +23,7 @@ const originalClaudeCodeEntrypoint = process.env.CLAUDE_CODE_ENTRYPOINT
 const originalHome = process.env.HOME
 const originalShell = process.env.SHELL
 const originalZdotdir = process.env.ZDOTDIR
+const originalNvmDir = process.env.NVM_DIR
 const originalDisableTerminalShellEnv = process.env.CC_HAHA_DISABLE_TERMINAL_SHELL_ENV
 
 const isWindows = process.platform === 'win32'
@@ -107,6 +108,11 @@ function restoreEnv(): void {
   } else {
     delete process.env.CC_HAHA_DISABLE_TERMINAL_SHELL_ENV
   }
+  if (originalNvmDir) {
+    process.env.NVM_DIR = originalNvmDir
+  } else {
+    delete process.env.NVM_DIR
+  }
   resetTerminalShellEnvironmentCacheForTests()
 }
 
@@ -117,6 +123,7 @@ describe('cron scheduler launcher resolution', () => {
     tmpDir = await createTmpDir()
     process.env.CLAUDE_CONFIG_DIR = path.join(tmpDir, 'config')
     process.env.CC_HAHA_DISABLE_TERMINAL_SHELL_ENV = '1'
+    delete process.env.NVM_DIR
     resetTerminalShellEnvironmentCacheForTests()
   })
 

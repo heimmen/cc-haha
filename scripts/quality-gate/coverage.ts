@@ -362,7 +362,8 @@ function parseVitestSummary(path: string): CoverageSummary {
 
 async function runCommand(command: string[], cwd: string, logPath: string) {
   const started = Date.now()
-  const proc = Bun.spawn(command, {
+  const resolvedCommand = command[0] === 'bun' ? [process.execPath, ...command.slice(1)] : command
+  const proc = Bun.spawn(resolvedCommand, {
     cwd,
     stdout: 'pipe',
     stderr: 'pipe',
@@ -754,48 +755,52 @@ export async function runCoverageGate(options: {
     }
   }
 
-  const adapters = await runSuite(
-    'adapters',
-    'IM adapters',
-    ['bun', 'test', '--coverage', '--coverage-reporter=lcov', '--coverage-reporter=text', '--coverage-dir', join(outputDir, 'adapters')],
-    join(rootDir, 'adapters'),
-    join(outputDir, 'adapters'),
-    () => parseLcov(readFileSync(join(outputDir, 'adapters', 'lcov.info'), 'utf8')),
-  )
-  suites.push(adapters)
-  const adaptersLcovPath = join(outputDir, 'adapters', 'lcov.info')
-  if (adapters.status === 'passed' && existsSync(adaptersLcovPath)) {
-    const adaptersLcov = prefixRelativeLcovSourcePaths(readFileSync(adaptersLcovPath, 'utf8'), 'adapters')
-    for (const [file, coverage] of lcovLineCoverage(adaptersLcov, 'adapters', ADAPTERS_SCOPE, rootDir)) {
-      coverageByFile.set(file, coverage)
+  if (existsSync(join(rootDir, 'adapters'))) {
+    const adapters = await runSuite(
+      'adapters',
+      'IM adapters',
+      ['bun', 'test', '--coverage', '--coverage-reporter=lcov', '--coverage-reporter=text', '--coverage-dir', join(outputDir, 'adapters')],
+      join(rootDir, 'adapters'),
+      join(outputDir, 'adapters'),
+      () => parseLcov(readFileSync(join(outputDir, 'adapters', 'lcov.info'), 'utf8')),
+    )
+    suites.push(adapters)
+    const adaptersLcovPath = join(outputDir, 'adapters', 'lcov.info')
+    if (adapters.status === 'passed' && existsSync(adaptersLcovPath)) {
+      const adaptersLcov = prefixRelativeLcovSourcePaths(readFileSync(adaptersLcovPath, 'utf8'), 'adapters')
+      for (const [file, coverage] of lcovLineCoverage(adaptersLcov, 'adapters', ADAPTERS_SCOPE, rootDir)) {
+        coverageByFile.set(file, coverage)
+      }
     }
   }
 
-  const desktop = await runSuite(
-    'desktop',
-    'Desktop React',
-    [
-      'bun',
-      'run',
-      'test',
-      '--',
-      '--run',
-      '--coverage',
-      '--coverage.reporter=json-summary',
-      '--coverage.reporter=lcov',
-      `--coverage.reportsDirectory=${join(outputDir, 'desktop')}`,
-      '--testTimeout=20000',
-    ],
-    join(rootDir, 'desktop'),
-    join(outputDir, 'desktop'),
-    () => parseVitestSummary(join(outputDir, 'desktop', 'coverage-summary.json')),
-  )
-  suites.push(desktop)
-  const desktopLcovPath = join(outputDir, 'desktop', 'lcov.info')
-  if (desktop.status === 'passed' && existsSync(desktopLcovPath)) {
-    const desktopLcov = prefixRelativeLcovSourcePaths(readFileSync(desktopLcovPath, 'utf8'), 'desktop')
-    for (const [file, coverage] of lcovLineCoverage(desktopLcov, 'desktop', DESKTOP_SCOPE, rootDir)) {
-      coverageByFile.set(file, coverage)
+  if (existsSync(join(rootDir, 'desktop'))) {
+    const desktop = await runSuite(
+      'desktop',
+      'Desktop React',
+      [
+        'bun',
+        'run',
+        'test',
+        '--',
+        '--run',
+        '--coverage',
+        '--coverage.reporter=json-summary',
+        '--coverage.reporter=lcov',
+        `--coverage.reportsDirectory=${join(outputDir, 'desktop')}`,
+        '--testTimeout=20000',
+      ],
+      join(rootDir, 'desktop'),
+      join(outputDir, 'desktop'),
+      () => parseVitestSummary(join(outputDir, 'desktop', 'coverage-summary.json')),
+    )
+    suites.push(desktop)
+    const desktopLcovPath = join(outputDir, 'desktop', 'lcov.info')
+    if (desktop.status === 'passed' && existsSync(desktopLcovPath)) {
+      const desktopLcov = prefixRelativeLcovSourcePaths(readFileSync(desktopLcovPath, 'utf8'), 'desktop')
+      for (const [file, coverage] of lcovLineCoverage(desktopLcov, 'desktop', DESKTOP_SCOPE, rootDir)) {
+        coverageByFile.set(file, coverage)
+      }
     }
   }
 

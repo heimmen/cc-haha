@@ -488,9 +488,13 @@ function normalizeSessionIds(value: unknown): string[] {
 }
 
 function cleanupAdapterSessionMappings(sessionId: string): void {
-  const removedChatIds = new SessionStore().deleteBySessionId(sessionId)
-  if (removedChatIds.length > 0) {
-    console.log(`[Sessions API] Removed ${removedChatIds.length} adapter session mapping(s) for ${sessionId}`)
+  try {
+    const removedChatIds = new SessionStore().deleteBySessionId(sessionId)
+    if (removedChatIds.length > 0) {
+      console.log(`[Sessions API] Removed ${removedChatIds.length} adapter session mapping(s) for ${sessionId}`)
+    }
+  } catch {
+    // SessionStore not available (adapters removed) — skip cleanup
   }
 }
 
