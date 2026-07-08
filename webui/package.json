@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "vite",
     "start:server": "SERVER_PORT=33055 bun run ../src/server/index.ts",
-    "dev:all": "bash -c 'SERVER_PORT=33055 bun run \"$(dirname \"$0\")/../src/server/index.ts\" & vite' .",
+    "dev:all": "bash scripts/dev-all.sh",
     "build": "node ./node_modules/typescript/bin/tsc -b && node ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview",
     "test": "vitest",
