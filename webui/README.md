@@ -13,7 +13,7 @@ Standalone browser-based UI for [Claude Code Haha](https://github.com/NanmiCoder
 
 ```bash
 bun install
-bun run dev        # Vite dev server at http://localhost:3457
+bun run dev        # Vite dev server at http://localhost:33056
 ```
 
 ### Production Build

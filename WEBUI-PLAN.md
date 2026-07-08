@@ -48,7 +48,7 @@ The `desktop/src/lib/desktopHost/index.ts` auto-detects: if `window.desktopHost`
 - [x] Remove: `TAURI_DEV_HOST` env var usage
 - [x] Remove: `safari15` target (use modern targets)
 - [x] Remove: `clearScreen: false` Tauri workaround
-- [x] Change: server port from 1420 → 3457
+- [x] Change: server port from 1420 → 33056
 - [x] Remove: HMR host override
 - [x] Remove: `src-tauri` watch ignore
 
