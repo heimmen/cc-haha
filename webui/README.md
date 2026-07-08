@@ -6,7 +6,6 @@ Standalone browser-based UI for [Claude Code Haha](https://github.com/NanmiCoder
 
 ### Prerequisites
 
-- A running Claude Code Haha server (`SERVER_PORT=33055 bun run src/server/index.ts`)
 - Bun installed (for development)
 
 ### Development
@@ -14,6 +13,20 @@ Standalone browser-based UI for [Claude Code Haha](https://github.com/NanmiCoder
 ```bash
 bun install
 bun run dev        # Vite dev server at http://localhost:33056
+```
+
+### Start Everything (Backend + Frontend)
+
+```bash
+bun run dev:all    # Starts both backend server (:33055) and frontend dev server (:33056)
+```
+Or start them separately:
+```bash
+# Terminal 1 — backend server
+bun run start:server
+
+# Terminal 2 — frontend dev server
+bun run dev
 ```
 
 ### Production Build
