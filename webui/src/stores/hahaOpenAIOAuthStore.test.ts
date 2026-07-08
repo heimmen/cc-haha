@@ -41,7 +41,7 @@ describe('hahaOpenAIOAuthStore', () => {
 
   it('login returns authorizeUrl without starting polling', async () => {
     startMock.mockResolvedValue({
-      authorizeUrl: 'http://localhost:3456/callback/openai?state=openai-state',
+      authorizeUrl: 'http://localhost:33055/callback/openai?state=openai-state',
       state: 'openai-state',
     })
 

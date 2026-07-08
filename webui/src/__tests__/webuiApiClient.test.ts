@@ -24,9 +24,9 @@ describe('webui API client', () => {
 
   it('websocket URL construction works', () => {
     // Verify WebSocket base URL construction using relative URL pattern
-    const wsUrl = new URL('ws://127.0.0.1:3456/api/session/ws')
+    const wsUrl = new URL('ws://127.0.0.1:33055/api/session/ws')
     expect(wsUrl.protocol).toBe('ws:')
     expect(wsUrl.hostname).toBe('127.0.0.1')
-    expect(wsUrl.port).toBe('3456')
+    expect(wsUrl.port).toBe('33055')
   })
 })

@@ -511,7 +511,7 @@ export const en = {
   'settings.adapters.streamingCard': 'Streaming Card Mode',
   'settings.adapters.streamingCardDesc': 'Real-time card updates for better experience',
   'settings.adapters.serverUrl': 'Server URL',
-  'settings.adapters.serverUrlPlaceholder': 'ws://127.0.0.1:3456',
+  'settings.adapters.serverUrlPlaceholder': 'ws://127.0.0.1:33055',
   'settings.adapters.save': 'Save',
   'settings.adapters.saved': 'Saved',
   'settings.adapters.saving': 'Saving...',

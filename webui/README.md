@@ -6,7 +6,7 @@ Standalone browser-based UI for [Claude Code Haha](https://github.com/NanmiCoder
 
 ### Prerequisites
 
-- A running Claude Code Haha server (`SERVER_PORT=3456 bun run src/server/index.ts`)
+- A running Claude Code Haha server (`SERVER_PORT=33055 bun run src/server/index.ts`)
 - Bun installed (for development)
 
 ### Development
@@ -24,7 +24,7 @@ bun run build      # Output in webui/dist/
 
 ### Connect to Server
 
-The Web UI automatically connects to `http://127.0.0.1:3456` (the default server port).
+The Web UI automatically connects to `http://127.0.0.1:33055` (the default server port).
 
 For remote connections, pass `?serverUrl=<url>&h5Token=<token>` in the URL, or use the H5 connection screen.
 

@@ -41,7 +41,7 @@ describe('hahaOAuthStore', () => {
 
   it('login does not start polling until the browser launch succeeds', async () => {
     startMock.mockResolvedValue({
-      authorizeUrl: 'http://localhost:3456/api/haha-oauth/callback',
+      authorizeUrl: 'http://localhost:33055/api/haha-oauth/callback',
       state: 'state-123',
     })
 

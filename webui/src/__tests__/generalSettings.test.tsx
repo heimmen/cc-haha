@@ -924,7 +924,7 @@ describe('Settings > General tab', () => {
         token: null,
         tokenPreview: null,
         allowedOrigins: [],
-        publicBaseUrl: 'http://192.168.0.102:3456',
+        publicBaseUrl: 'http://192.168.0.102:33055',
         fixedPort: null,
         disconnectGraceSeconds: null,
       },
@@ -944,7 +944,7 @@ describe('Settings > General tab', () => {
 
     expect(useSettingsStore.getState().enableH5Access).toHaveBeenCalledTimes(1)
     expect(await within(section).findByAltText('H5 access QR code')).toBeInTheDocument()
-    expect(within(section).getByText('http://192.168.0.102:3456/?serverUrl=http%3A%2F%2F192.168.0.102%3A3456&h5Token=h5_default_generated_token')).toBeInTheDocument()
+    expect(within(section).getByText('http://192.168.0.102:33055/?serverUrl=http%3A%2F%2F192.168.0.102%3A33055&h5Token=h5_default_generated_token')).toBeInTheDocument()
   })
 
   it('copies the QR launch URL with the generated H5 token', async () => {
@@ -954,7 +954,7 @@ describe('Settings > General tab', () => {
         token: null,
         tokenPreview: null,
         allowedOrigins: [],
-        publicBaseUrl: 'http://192.168.0.102:3456',
+        publicBaseUrl: 'http://192.168.0.102:33055',
         fixedPort: null,
         disconnectGraceSeconds: null,
       },
@@ -975,7 +975,7 @@ describe('Settings > General tab', () => {
     })
 
     expect(clipboardMock.copyTextToClipboard).toHaveBeenCalledWith(
-      'http://192.168.0.102:3456/?serverUrl=http%3A%2F%2F192.168.0.102%3A3456&h5Token=h5_default_generated_token',
+      'http://192.168.0.102:33055/?serverUrl=http%3A%2F%2F192.168.0.102%3A33055&h5Token=h5_default_generated_token',
     )
     expect(useUIStore.getState().toasts[useUIStore.getState().toasts.length - 1]).toMatchObject({
       type: 'success',
@@ -990,7 +990,7 @@ describe('Settings > General tab', () => {
         token: null,
         tokenPreview: 'h5oldtok',
         allowedOrigins: [],
-        publicBaseUrl: 'http://192.168.0.102:3456',
+        publicBaseUrl: 'http://192.168.0.102:33055',
         fixedPort: null,
         disconnectGraceSeconds: null,
       },
@@ -1019,7 +1019,7 @@ describe('Settings > General tab', () => {
         token: 'h5_persisted_token',
         tokenPreview: 'h5_pers...oken',
         allowedOrigins: [],
-        publicBaseUrl: 'http://192.168.0.102:3456',
+        publicBaseUrl: 'http://192.168.0.102:33055',
         fixedPort: null,
         disconnectGraceSeconds: null,
       },
@@ -1032,7 +1032,7 @@ describe('Settings > General tab', () => {
     // No enable/regenerate click this session: everything comes from the
     // persisted token, so a desktop restart no longer loses the QR code.
     expect(await within(section).findByAltText('H5 access QR code')).toBeInTheDocument()
-    expect(within(section).getByText('http://192.168.0.102:3456/?serverUrl=http%3A%2F%2F192.168.0.102%3A3456&h5Token=h5_persisted_token')).toBeInTheDocument()
+    expect(within(section).getByText('http://192.168.0.102:33055/?serverUrl=http%3A%2F%2F192.168.0.102%3A33055&h5Token=h5_persisted_token')).toBeInTheDocument()
 
     fireEvent.click(within(section).getByRole('button', { name: 'Show token' }))
     expect(within(section).getByText('h5_persisted_token')).toBeInTheDocument()
@@ -1187,7 +1187,7 @@ describe('Settings > General tab', () => {
         token: null,
         tokenPreview: null,
         allowedOrigins: [],
-        publicBaseUrl: 'http://192.168.0.102:3456',
+        publicBaseUrl: 'http://192.168.0.102:33055',
         fixedPort: null,
         disconnectGraceSeconds: null,
       },

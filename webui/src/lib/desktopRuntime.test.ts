@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const clientMocks = vi.hoisted(() => ({
-  defaultBaseUrl: 'http://127.0.0.1:3456',
+  defaultBaseUrl: 'http://127.0.0.1:33055',
   explicitDefaultBaseUrl: false,
   setBaseUrl: vi.fn(),
   setAuthToken: vi.fn(),
@@ -40,7 +40,7 @@ describe('desktopRuntime browser H5 bootstrap', () => {
 
   beforeEach(() => {
     vi.clearAllMocks()
-    clientMocks.defaultBaseUrl = 'http://127.0.0.1:3456'
+    clientMocks.defaultBaseUrl = 'http://127.0.0.1:33055'
     clientMocks.explicitDefaultBaseUrl = false
     vi.useRealTimers()
     window.localStorage.clear()
@@ -62,11 +62,11 @@ describe('desktopRuntime browser H5 bootstrap', () => {
     expect(isLoopbackHostname('127.0.1.1')).toBe(true)
     expect(isLoopbackHostname('127.example.com')).toBe(false)
     expect(isLoopbackHostname('127.bad.0.1')).toBe(false)
-    expect(requiresH5AuthForServerUrl('http://[::1]:3456')).toBe(false)
-    expect(requiresH5AuthForServerUrl('http://127.0.0.1:3456')).toBe(false)
-    expect(requiresH5AuthForServerUrl('http://127.0.1.1:3456')).toBe(false)
-    expect(requiresH5AuthForServerUrl('http://127.example.com:3456')).toBe(true)
-    expect(requiresH5AuthForServerUrl('http://localhost:3456')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://[::1]:33055')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://127.0.0.1:33055')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://127.0.1.1:33055')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://127.example.com:33055')).toBe(true)
+    expect(requiresH5AuthForServerUrl('http://localhost:33055')).toBe(false)
     expect(requiresH5AuthForServerUrl('https://public.example.com/app')).toBe(true)
     expect(requiresH5AuthForServerUrl('https://public.example.com/app', 'phone.example.test')).toBe(true)
   })
@@ -100,15 +100,15 @@ describe('desktopRuntime browser H5 bootstrap', () => {
   })
 
   it('does not reuse stored remote H5 tokens for loopback browser startup', async () => {
-    window.history.pushState({}, '', '/?serverUrl=http%3A%2F%2F%5B%3A%3A1%5D%3A3456')
+    window.history.pushState({}, '', '/?serverUrl=http%3A%2F%2F%5B%3A%3A1%5D%3A33055')
     window.localStorage.setItem(H5_TOKEN_STORAGE_KEY, 'remote-token')
     globalThis.fetch = vi.fn().mockResolvedValue(
       healthOkResponse(),
     ) as typeof fetch
 
-    await expect(initializeDesktopServerUrl()).resolves.toBe('http://[::1]:3456')
+    await expect(initializeDesktopServerUrl()).resolves.toBe('http://[::1]:33055')
 
-    expect(clientMocks.setBaseUrl).toHaveBeenLastCalledWith('http://[::1]:3456')
+    expect(clientMocks.setBaseUrl).toHaveBeenLastCalledWith('http://[::1]:33055')
     expect(clientMocks.setAuthToken).toHaveBeenLastCalledWith(null)
     expect(clientMocks.postVerify).not.toHaveBeenCalled()
   })
@@ -202,16 +202,16 @@ describe('desktopRuntime browser H5 bootstrap', () => {
       return Promise.resolve(healthOkResponse())
     }) as typeof fetch
 
-    const startup = expect(initializeDesktopServerUrl()).resolves.toBe('http://127.0.0.1:3456')
+    const startup = expect(initializeDesktopServerUrl()).resolves.toBe('http://127.0.0.1:33055')
     await vi.runAllTimersAsync()
 
     await startup
-    expect(clientMocks.setBaseUrl).toHaveBeenLastCalledWith('http://127.0.0.1:3456')
+    expect(clientMocks.setBaseUrl).toHaveBeenLastCalledWith('http://127.0.0.1:33055')
     expect(clientMocks.setAuthToken).toHaveBeenLastCalledWith(null)
     expect(globalThis.fetch).toHaveBeenCalledWith(`${window.location.origin}/health`, {
       cache: 'no-store',
     })
-    expect(globalThis.fetch).toHaveBeenCalledWith('http://127.0.0.1:3456/health', {
+    expect(globalThis.fetch).toHaveBeenCalledWith('http://127.0.0.1:33055/health', {
       cache: 'no-store',
     })
   })
@@ -298,7 +298,7 @@ describe('desktopRuntime browser H5 bootstrap', () => {
     clientMocks.defaultBaseUrl = 'http://127.0.0.1:55189'
     clientMocks.explicitDefaultBaseUrl = true
     window.history.pushState({}, '', '/')
-    window.localStorage.setItem(H5_SERVER_URL_STORAGE_KEY, 'http://192.168.0.102:3456')
+    window.localStorage.setItem(H5_SERVER_URL_STORAGE_KEY, 'http://192.168.0.102:33055')
     window.localStorage.setItem(H5_TOKEN_STORAGE_KEY, 'stale-h5-token')
     globalThis.fetch = vi.fn().mockResolvedValue(
       healthOkResponse(),

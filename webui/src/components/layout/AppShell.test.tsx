@@ -125,7 +125,7 @@ describe('AppShell boot flow', () => {
     vi.clearAllMocks()
     mocks.isTauriRuntime = false
     mocks.isMobile = false
-    mocks.initializeDesktopServerUrl.mockResolvedValue('http://127.0.0.1:3456')
+    mocks.initializeDesktopServerUrl.mockResolvedValue('http://127.0.0.1:33055')
     mocks.fetchAll.mockResolvedValue(undefined)
     mocks.restoreTabs.mockResolvedValue(undefined)
     mocks.openTab.mockReset()

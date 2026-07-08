@@ -19,9 +19,9 @@ describe('trace launch URLs', () => {
   it('builds a same-app trace window URL without dropping existing connection params', () => {
     expect(buildTraceWindowUrl(
       'session-789',
-      'http://127.0.0.1:5173/?serverUrl=http%3A%2F%2F127.0.0.1%3A3456',
+      'http://127.0.0.1:5173/?serverUrl=http%3A%2F%2F127.0.0.1%3A33055',
     )).toBe(
-      'http://127.0.0.1:5173/?serverUrl=http%3A%2F%2F127.0.0.1%3A3456&traceWindow=1&traceSessionId=session-789',
+      'http://127.0.0.1:5173/?serverUrl=http%3A%2F%2F127.0.0.1%3A33055&traceWindow=1&traceSessionId=session-789',
     )
   })
 })
