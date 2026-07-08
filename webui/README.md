@@ -29,6 +29,12 @@ bun run start:server
 bun run dev
 ```
 
+### Stop Everything
+
+```bash
+bun run stop:all   # Kills both backend (:33055) and frontend (:33056)
+```
+
 ### Production Build
 
 ```bash

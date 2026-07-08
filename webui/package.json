@@ -11,8 +11,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "start:server": "SERVER_PORT=33055 bun run ../src/server/index.ts",
+    "start:server": "cd .. && SERVER_PORT=33055 bun run src/server/index.ts",
     "dev:all": "bash scripts/dev-all.sh",
+    "stop:all": "bash scripts/stop-all.sh",
     "build": "node ./node_modules/typescript/bin/tsc -b && node ./node_modules/vite/bin/vite.js build",
     "preview": "vite preview",
     "test": "vitest",
