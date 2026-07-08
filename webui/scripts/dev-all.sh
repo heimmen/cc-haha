@@ -17,7 +17,7 @@ trap cleanup EXIT INT TERM
 
 echo "Starting backend server (port 33055)..."
 cd "$PROJECT_ROOT"
-SERVER_PORT=33055 bun run src/server/index.ts &
+SERVER_PORT=33055 bun run src/server/index.ts </dev/null &
 cd "$WEBUI_DIR"
 
 sleep 2
