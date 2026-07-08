@@ -454,33 +454,30 @@ function parseVitestSummary(path: string): CoverageSummary {
 async function runCommand(command: string[], cwd: string, logPath: string) {
   const started = Date.now()
   const resolvedCommand = command[0] === 'bun' ? [process.execPath, ...command.slice(1)] : command
+  const stderrPath = logPath.replace(/\.log$/, '.stderr')
+  mkdirSync(dirname(logPath), { recursive: true })
   const proc = Bun.spawn(resolvedCommand, {
     cwd,
-    stdout: 'pipe',
-    stderr: 'pipe',
+    stdout: Bun.file(logPath),
+    stderr: Bun.file(stderrPath),
   })
-  const [stdout, stderr, exitCode] = await Promise.all([
-    new Response(proc.stdout).text(),
-    new Response(proc.stderr).text(),
-    proc.exited,
-  ])
-  mkdirSync(dirname(logPath), { recursive: true })
-  writeFileSync(logPath, `$ ${command.join(' ')}\n${stdout}${stderr}`)
+  const exitCode = await proc.exited
+  const stderr = readFileSync(stderrPath, 'utf8')
+  const durationMs = Date.now() - started
 
   // Bun's lcov reporter may fail with WriteFailed (bun bug) even when all tests pass.
-  // Parse the text output for actual test results.
-  const combined = stdout + stderr
-  const failMatch = combined.match(/(\d+) fail/)
+  // Parse from stderr for actual test results — bun writes test summary to stderr.
+  const failMatch = stderr.match(/(\d+) fail/)
   const hasFailures = failMatch ? parseInt(failMatch[1], 10) > 0 : exitCode !== 0
 
-  // Extract lcov-format data from text coverage output
-  // The text reporter writes to stdout; we generate lcov-compatible data from it
-  const lcovContent = textCoverageToLcov(stdout, cwd)
+  // Read the coverage text from the redirected log file and generate lcov data from it
+  const logContent = readFileSync(logPath, 'utf8')
+  const lcovContent = textCoverageToLcov(logContent, cwd)
   const coverageDir = dirname(logPath)
   const lcovPath = join(coverageDir, 'lcov.info')
   try { writeFileSync(lcovPath, lcovContent) } catch { /* best-effort */ }
 
-  return { exitCode: hasFailures ? 1 : 0, durationMs: Date.now() - started, output: combined }
+  return { exitCode: hasFailures ? 1 : 0, durationMs, output: stderr }
 }
 
 async function runSuite(
