@@ -2,6 +2,7 @@
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+WEBUI_DIR="$SCRIPT_DIR/.."
 CLEANUP_DONE=0
 
 cleanup() {
@@ -14,11 +15,12 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-SERVER_PORT=33055 bun run "$PROJECT_ROOT/src/server/index.ts" &
-
 echo "Starting backend server (port 33055)..."
+cd "$PROJECT_ROOT"
+SERVER_PORT=33055 bun run src/server/index.ts &
+cd "$WEBUI_DIR"
+
 sleep 2
 
 echo "Starting frontend dev server (port 33056)..."
-cd "$SCRIPT_DIR/.."
 bun run vite
