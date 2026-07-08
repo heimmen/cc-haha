@@ -8,6 +8,8 @@ import { handleFilesystemRoute } from '../api/filesystem.js'
 import { clearFilesystemAccessRootsForTests } from '../services/filesystemAccessRoots.js'
 import { getRepositoryContext } from '../services/repositoryLaunchService.js'
 
+const hasRipgrep = (() => { try { return Bun.which('rg') !== null } catch { return false } })()
+
 const cleanupDirs = new Set<string>()
 
 function makeUrl(route: string, params: Record<string, string>): URL {
@@ -189,7 +191,9 @@ describe('filesystem API', () => {
     expect(srcPaths.indexOf('src/hooks')).toBeLessThan(srcPaths.indexOf('scripts/quality-gate/baseline/fixtures/cross-module-refactor/src'))
   })
 
-  it('falls back to ripgrep search outside git and still respects ignore files', async () => {
+  const ripgrepTest = hasRipgrep ? it : it.skip
+
+  ripgrepTest('falls back to ripgrep search outside git and still respects ignore files', async () => {
     const homeFixtureDir = await fsp.mkdtemp(path.join(os.homedir(), 'claude-filesystem-test-'))
     cleanupDirs.add(homeFixtureDir)
     await fsp.mkdir(path.join(homeFixtureDir, 'app'), { recursive: true })

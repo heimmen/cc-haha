@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+
+const hasDesktop = existsSync('desktop/package.json')
+const desktopTest = hasDesktop ? test : test.skip
 
 describe('release desktop workflow', () => {
   function readReleaseWorkflow() {
@@ -79,7 +82,7 @@ describe('release desktop workflow', () => {
     expect(collectStep).not.toContain('-type d -name "*.app"')
   })
 
-  test('desktop package includes Linux deb metadata required by electron-builder', () => {
+  desktopTest('desktop package includes Linux deb metadata required by electron-builder', () => {
     const desktopPackage = JSON.parse(readFileSync('desktop/package.json', 'utf8')) as {
       description?: string
       homepage?: string
@@ -294,7 +297,7 @@ describe('release desktop workflow', () => {
     expect(workflow.indexOf('publish-release:')).toBeGreaterThan(workflow.indexOf('build:'))
   })
 
-  test('release matrix asset basenames remain unique when final artifacts are flattened', () => {
+  desktopTest('release matrix asset basenames remain unique when final artifacts are flattened', () => {
     const desktopPackage = JSON.parse(readFileSync('desktop/package.json', 'utf8')) as {
       version: string
       build: {
@@ -389,7 +392,7 @@ describe('release desktop workflow', () => {
     expect(publishJob).toContain('Missing standard update metadata')
   })
 
-  test('Electron Builder publish config does not rely on git remote autodetection', () => {
+  desktopTest('Electron Builder publish config does not rely on git remote autodetection', () => {
     const desktopPackage = JSON.parse(readFileSync('desktop/package.json', 'utf8')) as {
       build: {
         publish?: Array<{ provider?: string, owner?: string, repo?: string }>
@@ -411,7 +414,7 @@ describe('release desktop workflow', () => {
     expect(desktopPackage.build.linux?.publish).toBeUndefined()
   })
 
-  test('Electron Builder macOS config keeps the signed auto-update contract', () => {
+  desktopTest('Electron Builder macOS config keeps the signed auto-update contract', () => {
     const desktopPackage = JSON.parse(readFileSync('desktop/package.json', 'utf8')) as {
       build: {
         mac?: {
@@ -436,7 +439,7 @@ describe('release desktop workflow', () => {
     ])
   })
 
-  test('Windows NSIS installer lets users choose the install directory', () => {
+  desktopTest('Windows NSIS installer lets users choose the install directory', () => {
     const desktopPackage = JSON.parse(readFileSync('desktop/package.json', 'utf8')) as {
       build: {
         nsis?: {

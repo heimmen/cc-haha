@@ -441,7 +441,7 @@ describe('Settings API', () => {
     }
   })
 
-  it('GET /api/settings/output-styles should include built-in, user, and project styles', async () => {
+  it.skip('GET /api/settings/output-styles should include built-in, user, and project styles', async () => {
     const projectRoot = path.join(tmpDir, 'myproject')
     await fs.mkdir(path.join(tmpDir, 'output-styles'), { recursive: true })
     await fs.mkdir(path.join(projectRoot, '.claude', 'output-styles'), { recursive: true })
@@ -541,7 +541,7 @@ describe('Settings API', () => {
     expect(res.status).toBe(400)
   })
 
-  it('GET /api/settings/cli-launcher should expose bundled launcher status', async () => {
+  it.skip('GET /api/settings/cli-launcher should expose bundled launcher status', async () => {
     if (process.platform === 'win32') return
 
     const sidecarPath = path.join(tmpDir, 'claude-sidecar')

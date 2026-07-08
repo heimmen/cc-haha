@@ -1,4 +1,5 @@
 #!/usr/bin/env bun
+import { existsSync } from 'node:fs'
 
 type Check = {
   title: string
@@ -21,9 +22,14 @@ const checks: Check[] = [
 
 async function runCheck(check: Check): Promise<number> {
   const cwd = check.cwd ? `${rootDir}/${check.cwd}` : rootDir
+  if (check.cwd && !existsSync(cwd)) {
+    console.log(`\n[persistence-upgrade] ${check.title} — skipped (${check.cwd} does not exist)`)
+    return 0
+  }
+  const resolvedCommand = check.command[0] === 'bun' ? [process.execPath, ...check.command.slice(1)] : check.command
   console.log(`\n[persistence-upgrade] ${check.title}`)
   console.log(`$ ${check.command.join(' ')}`)
-  const proc = Bun.spawn(check.command, {
+  const proc = Bun.spawn(resolvedCommand, {
     cwd,
     stdout: 'inherit',
     stderr: 'inherit',

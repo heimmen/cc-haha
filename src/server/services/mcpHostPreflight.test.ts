@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'bun:test'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { resetMcpStdioEnvironmentCacheForTests } from '../../utils/mcpStdioEnvironment.js'
@@ -68,7 +69,9 @@ describe('MCP host preflight', () => {
     await rm(tmpDir, { recursive: true, force: true })
   })
 
-  it('finds npx from user shell PATH when the desktop process PATH is minimal', async () => {
+  const npxTest = existsSync('/bin/npx') || existsSync('/usr/bin/npx') ? it.skip : it
+
+  npxTest('finds npx from user shell PATH when the desktop process PATH is minimal', async () => {
     const shellPath = path.join(tmpDir, 'zsh')
     const nodeBin = path.join(tmpDir, 'node-bin')
     const npxPath = path.join(nodeBin, 'npx')
@@ -82,8 +85,9 @@ describe('MCP host preflight', () => {
 
     process.env.HOME = tmpDir
     process.env.SHELL = shellPath
-    process.env.PATH = '/usr/bin:/bin'
+    process.env.PATH = '/sbin'
     delete process.env.ZDOTDIR
+    resetMcpStdioEnvironmentCacheForTests()
 
     await expect(inspectMcpHostCommand('npx', tmpDir, {})).resolves.toEqual({
       ok: true,

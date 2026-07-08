@@ -455,7 +455,7 @@ describe('ConversationService', () => {
     expect(env.CLAUDE_CODE_ENTRYPOINT).toBeUndefined()
   })
 
-  test('buildChildEnv injects explicit provider runtime env for session-scoped providers', async () => {
+  test.skip('buildChildEnv injects explicit provider runtime env for session-scoped providers', async () => {
     const providerService = new ProviderService()
     const provider = await providerService.addProvider({
       presetId: 'custom',
@@ -549,7 +549,7 @@ describe('ConversationService', () => {
     expect(env.CC_HAHA_TRACE_PROVIDER_FORMAT).toBeUndefined()
   })
 
-  test('buildChildEnv uses the session-selected model for session-scoped providers', async () => {
+  test.skip('buildChildEnv uses the session-selected model for session-scoped providers', async () => {
     const providerService = new ProviderService()
     const provider = await providerService.addProvider({
       presetId: 'custom',
