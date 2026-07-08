@@ -82,3 +82,4 @@ test-protection/results/
 # Backup files (leftover from refactoring)
 *.backup*
 *.adapter-backup*
+coverage/
