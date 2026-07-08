@@ -6,7 +6,7 @@ import { loadQuarantineManifest, quarantinedPathSet } from './quarantine'
 
 /**
  * Parse bun's --coverage-reporter=text output to extract per-file coverage data.
- * Returns a map of file path → { linePct, funcPct, uncoveredLines }.
+ * Returns a map of file path → { linePct, funcPct, uncoveredRanges }.
  * Text format:  /path/file  |  line%  |  func%  |  [branch%]  |  [stmt%]  |  uncovered_ranges
  */
 function parseTextCoverage(text: string): Map<string, { linePct: number; funcPct: number; uncoveredRanges: string }> {
@@ -31,15 +31,30 @@ function parseTextCoverage(text: string): Map<string, { linePct: number; funcPct
   return result
 }
 
+/** Count lines in a source file, returning -1 if unreadable. */
+function countSourceLines(absolutePath: string): number {
+  try {
+    const content = readFileSync(absolutePath, 'utf8')
+    let count = 0
+    for (let i = 0; i < content.length; i++) {
+      if (content[i] === '\n') count++
+    }
+    // Files typically end on a newline — the last line before EOF may not have one
+    if (content.length > 0 && !content.endsWith('\n')) count++
+    return count
+  } catch {
+    return -1
+  }
+}
+
 /**
  * Generate lcov format content from text coverage data.
  * For covered lines we assign count=1, for uncovered lines count=0.
- * We estimate line count from the max uncovered line number.
+ * Reads actual source files to determine total line count.
  */
 function textCoverageToLcov(text: string, rootDir: string): string {
   const coverage = parseTextCoverage(text)
   const lines: string[] = []
-  const sourceFile: string[] = []
 
   for (const [filePath, data] of coverage) {
     const absolute = filePath.startsWith('/') ? filePath : join(rootDir, filePath)
@@ -60,12 +75,15 @@ function textCoverageToLcov(text: string, rootDir: string): string {
       }
     }
 
-    // Estimate total lines: if data.linePct > 0, calculate from uncovered count
-    // Otherwise just use the max uncovered line
-    const maxLine = uncovered.size > 0 ? Math.max(...uncovered) : 0
-    const totalLines = data.linePct > 0 && data.linePct < 100
-      ? Math.round((uncovered.size / (100 - data.linePct)) * 100)
-      : data.linePct >= 100 ? Math.max(maxLine, 1) : maxLine + 10
+    // Determine total line count from actual source file
+    let totalLines = countSourceLines(absolute)
+    if (totalLines <= 0) {
+      // Fallback estimation when file can't be read
+      const maxLine = uncovered.size > 0 ? Math.max(...uncovered) : 0
+      totalLines = data.linePct > 0 && data.linePct < 100
+        ? Math.round((uncovered.size / (100 - data.linePct)) * 100)
+        : Math.max(maxLine, 10)
+    }
 
     for (let i = 1; i <= totalLines; i++) {
       const count = uncovered.has(i) ? 0 : 1
