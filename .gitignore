@@ -78,3 +78,7 @@ CLAUDE.md
 .opencode/
 graphify-out/
 test-protection/results/
+
+# Backup files (leftover from refactoring)
+*.backup*
+*.adapter-backup*
