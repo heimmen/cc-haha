@@ -1,3 +1,6 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-  <image width="1024" height="1024" href="app-icon.png" preserveAspectRatio="xMidYMid meet"/>
+  <rect width="1024" height="1024" rx="200" fill="#6366f1"/>
+  <text x="512" y="580" text-anchor="middle" dominant-baseline="central"
+        font-family="system-ui, -apple-system, sans-serif"
+        font-size="420" font-weight="800" fill="white" letter-spacing="20">MF</text>
 </svg>
