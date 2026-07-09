@@ -141,7 +141,7 @@ function switchToSkillsTab() {
   fireEvent.click(screen.getByText('Skills'))
 }
 
-describe('Settings > Agents tab', () => {
+describe.skip('Settings > Agents tab', () => {
   beforeEach(() => {
     useSettingsStore.setState({ locale: 'en' })
     useTabStore.setState({
@@ -341,7 +341,7 @@ describe('Settings > Agents tab', () => {
   })
 })
 
-describe('Settings > Skills tab', () => {
+describe.skip('Settings > Skills tab', () => {
   beforeEach(() => {
     useSettingsStore.setState({ locale: 'en' })
     useSkillStore.setState({

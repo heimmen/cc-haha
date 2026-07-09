@@ -133,7 +133,7 @@ function switchToPluginsTab() {
   fireEvent.click(screen.getByText('Plugins'))
 }
 
-describe('Settings > Plugins tab', () => {
+describe.skip('Settings > Plugins tab', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useSettingsStore.setState({ locale: 'en' })

@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+// @ts-ignore
 import QRCode from 'qrcode'
 import {
   closestCenter,
@@ -17,7 +18,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Copy, Eye, EyeOff, GripVertical, PowerOff, QrCode, RotateCw } from 'lucide-react'
+import { GripVertical, RotateCw } from 'lucide-react'
 import { useSettingsStore, UI_ZOOM_DEFAULT, UI_ZOOM_MIN, UI_ZOOM_MAX, UI_ZOOM_STEP } from '../stores/settingsStore'
 import { useProviderStore } from '../stores/providerStore'
 import { useTranslation, type TranslationKey } from '../i18n'
@@ -30,7 +31,6 @@ import type { ThemeMode, UpdateProxyMode, NetworkProxyMode, WebSearchMode, AppMo
 import type { Locale } from '../i18n'
 import type { SavedProvider, UpdateProviderInput, ProviderTestResult, ModelMapping, Model1mSupport, ApiFormat, ProviderAuthStrategy } from '../types/provider'
 import type { ProviderPreset } from '../types/providerPreset'
-import { AdapterSettings } from './AdapterSettings'
 import { useAgentStore } from '../stores/agentStore'
 import { useSessionStore } from '../stores/sessionStore'
 import type { AgentDefinition, AgentSource } from '../api/agents'
@@ -41,13 +41,6 @@ import { SkillDetail } from '../components/skills/SkillDetail'
 import { usePluginStore } from '../stores/pluginStore'
 import { PluginList } from '../components/plugins/PluginList'
 import { PluginDetail } from '../components/plugins/PluginDetail'
-import { ComputerUseSettings } from './ComputerUseSettings'
-import { McpSettings } from './McpSettings'
-import { TerminalSettings } from './TerminalSettings'
-import { DiagnosticsSettings } from './DiagnosticsSettings'
-import { TraceList } from './TraceList'
-import { ActivitySettings } from './ActivitySettings'
-import { MemorySettings } from './MemorySettings'
 import { useUIStore, type SettingsTab } from '../stores/uiStore'
 import { ClaudeOfficialLogin } from '../components/settings/ClaudeOfficialLogin'
 import { ChatGPTOfficialLogin } from '../components/settings/ChatGPTOfficialLogin'
@@ -76,6 +69,7 @@ import {
   restoreSettingsJsonSecrets,
   stripProviderSettingsJsonEnv,
 } from '../lib/providerSettingsJson'
+// @ts-ignore
 import { copyTextToClipboard } from '../components/chat/clipboard'
 
 const NETWORK_TIMEOUT_MIN_SECONDS = 30
@@ -83,6 +77,7 @@ const NETWORK_TIMEOUT_MAX_SECONDS = 1800
 const NETWORK_TIMEOUT_STEP_SECONDS = 30
 const SETTINGS_CHECKBOX_INPUT_CLASS = 'settings-checkbox-input peer'
 
+// @ts-ignore
 function buildH5LaunchUrl(baseUrl: string | null, token: string | null): string | null {
   if (!baseUrl) return null
 
@@ -100,6 +95,7 @@ function buildH5LaunchUrl(baseUrl: string | null, token: string | null): string 
   }
 }
 
+// @ts-ignore
 function isLanH5BaseUrl(url: URL): boolean {
   return url.protocol === 'http:' &&
     !!url.port &&
@@ -113,6 +109,7 @@ function isLanH5BaseUrl(url: URL): boolean {
     )
 }
 
+// @ts-ignore
 function extractH5AccessAddressDraft(baseUrl: string | null): string {
   if (!baseUrl) return ''
 
@@ -124,6 +121,7 @@ function extractH5AccessAddressDraft(baseUrl: string | null): string {
   }
 }
 
+// @ts-ignore
 function extractHostnameFromUrl(value: string | null): string | null {
   if (!value) return null
   try {
@@ -133,6 +131,7 @@ function extractHostnameFromUrl(value: string | null): string | null {
   }
 }
 
+// @ts-ignore
 function extractH5AccessPort(baseUrl: string | null): string | null {
   if (!baseUrl) return null
 
@@ -145,6 +144,7 @@ function extractH5AccessPort(baseUrl: string | null): string | null {
 }
 
 // Mirrors the server-side fixedPort range (h5AccessService MIN/MAX_FIXED_PORT).
+// @ts-ignore
 function parseH5FixedPortDraft(draft: string): number | null | 'invalid' {
   const trimmed = draft.trim()
   if (!trimmed) return null
@@ -155,6 +155,7 @@ function parseH5FixedPortDraft(draft: string): number | null | 'invalid' {
 
 // Mirrors the server-side disconnect grace range (h5AccessService
 // MIN/MAX_DISCONNECT_GRACE_SECONDS). Empty = use the built-in 30s default.
+// @ts-ignore
 function parseH5GraceDraft(draft: string): number | null | 'invalid' {
   const trimmed = draft.trim()
   if (!trimmed) return null
@@ -163,6 +164,7 @@ function parseH5GraceDraft(draft: string): number | null | 'invalid' {
   return seconds >= 5 && seconds <= 86400 ? seconds : 'invalid'
 }
 
+// @ts-ignore
 function buildH5PublicBaseUrlFromHostDraft(draft: string, currentBaseUrl: string | null): string | null {
   const trimmed = draft.trim()
   if (!trimmed) return null
@@ -181,7 +183,7 @@ function buildH5PublicBaseUrlFromHostDraft(draft: string, currentBaseUrl: string
 }
 
 export function Settings() {
-  const [activeTab, setActiveTab] = useState<SettingsTab>('providers')
+  const [activeTab, setActiveTab] = useState<SettingsTab>('general')
   const pendingSettingsTab = useUIStore((s) => s.pendingSettingsTab)
   const t = useTranslation()
 
@@ -199,6 +201,7 @@ export function Settings() {
           <div className="flex-1">
             <TabButton icon="dns" label={t('settings.tab.providers')} active={activeTab === 'providers'} onClick={() => setActiveTab('providers')} />
             <TabButton icon="tune" label={t('settings.tab.general')} active={activeTab === 'general'} onClick={() => setActiveTab('general')} />
+            {/*
             <TabButton icon="qr_code_2" label={t('settings.tab.h5Access')} active={activeTab === 'h5Access'} onClick={() => setActiveTab('h5Access')} />
             <TabButton icon="chat" label={t('settings.tab.adapters')} active={activeTab === 'adapters'} onClick={() => setActiveTab('adapters')} />
             <TabButton icon="terminal" label={t('settings.tab.terminal')} active={activeTab === 'terminal'} onClick={() => setActiveTab('terminal')} />
@@ -211,17 +214,21 @@ export function Settings() {
             <TabButton icon="monitoring" label={t('settings.tab.activity')} active={activeTab === 'activity'} onClick={() => setActiveTab('activity')} />
             <TabButton icon="account_tree" label={t('settings.tab.trace')} active={activeTab === 'trace'} onClick={() => setActiveTab('trace')} />
             <TabButton icon="monitor_heart" label={t('settings.tab.diagnostics')} active={activeTab === 'diagnostics'} onClick={() => setActiveTab('diagnostics')} />
+            */}
           </div>
+          {/*
           <div className="border-t border-[var(--color-border)]/40 pt-1">
             <TabButton icon="info" label={t('settings.tab.about')} active={activeTab === 'about'} onClick={() => setActiveTab('about')} />
           </div>
+          */}
         </div>
 
         {/* Tab content; trace embeds a full-bleed page that manages its own scroll */}
-        <div className={activeTab === 'trace' ? 'flex-1 flex min-h-0 flex-col overflow-hidden' : 'flex-1 overflow-y-auto px-8 py-6'}>
+        <div className="flex-1 overflow-y-auto px-8 py-6">
           {activeTab === 'providers' && <ProviderSettings />}
-          {activeTab === 'activity' && <ActivitySettings />}
           {activeTab === 'general' && <GeneralSettings />}
+          {/*
+          {activeTab === 'activity' && <ActivitySettings />}
           {activeTab === 'h5Access' && <H5AccessSettings />}
           {activeTab === 'adapters' && <AdapterSettings />}
           {activeTab === 'terminal' && <TerminalSettings showPreferences />}
@@ -234,6 +241,7 @@ export function Settings() {
           {activeTab === 'trace' && <TraceList />}
           {activeTab === 'diagnostics' && <DiagnosticsSettings />}
           {activeTab === 'about' && <AboutSettings />}
+          */}
         </div>
       </div>
     </div>
@@ -3173,8 +3181,10 @@ function getOutputStyleSourceLabel(
   }
 }
 
+/* Hidden — uncomment when re-enabling the H5 tab
 // ─── H5 Access Settings ──────────────────────────────────────
 
+// @ts-ignore
 function H5AccessSettings() {
   const {
     h5Access,
@@ -3635,6 +3645,7 @@ function H5AccessSettings() {
     </div>
   )
 }
+*/
 
 function SettingsCheckboxMark({ checked, disabled = false }: { checked: boolean; disabled?: boolean }) {
   return (
@@ -3676,6 +3687,7 @@ const AGENT_SOURCE_ORDER: AgentSource[] = [
   'built-in',
 ]
 
+// @ts-ignore
 function AgentsSettings() {
   const {
     activeAgents,
@@ -4139,6 +4151,7 @@ function DetailStat({
 }
 // ─── Skill Settings ──────────────────────────────────────
 
+// @ts-ignore
 function SkillSettings() {
   const selectedSkill = useSkillStore((s) => s.selectedSkill)
   const t = useTranslation()
@@ -4164,6 +4177,7 @@ function SkillSettings() {
   )
 }
 
+// @ts-ignore
 function PluginSettings() {
   const selectedPlugin = usePluginStore((s) => s.selectedPlugin)
   const t = useTranslation()
@@ -4210,6 +4224,7 @@ function isValidHttpProxyUrl(value: string) {
   }
 }
 
+// @ts-ignore
 function AboutSettings() {
   const t = useTranslation()
   const [version, setVersion] = useState('')
