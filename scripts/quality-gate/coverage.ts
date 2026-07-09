@@ -470,9 +470,9 @@ async function runCommand(command: string[], cwd: string, logPath: string) {
   const failMatch = stderr.match(/(\d+) fail/)
   const hasFailures = failMatch ? parseInt(failMatch[1], 10) > 0 : exitCode !== 0
 
-  // Read the coverage text from the redirected log file and generate lcov data from it
-  const logContent = readFileSync(logPath, 'utf8')
-  const lcovContent = textCoverageToLcov(logContent, cwd)
+  // Read the coverage text — bun writes the --coverage-reporter=text output to stderr
+  const coverageText = readFileSync(stderrPath, 'utf8')
+  const lcovContent = textCoverageToLcov(coverageText, cwd)
   const coverageDir = dirname(logPath)
   const lcovPath = join(coverageDir, 'lcov.info')
   try { writeFileSync(lcovPath, lcovContent) } catch { /* best-effort */ }
