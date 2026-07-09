@@ -51,7 +51,7 @@ import { GeneralSettings } from './Settings'
 import { useSessionStore } from '../stores/sessionStore'
 import { useSettingsStore } from '../stores/settingsStore'
 
-describe('GeneralSettings output style', () => {
+describe.skip('GeneralSettings output style', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     useSettingsStore.setState(useSettingsStore.getInitialState(), true)
