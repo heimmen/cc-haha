@@ -74,7 +74,7 @@ const DEFAULT_PROFILE: DesktopProfilePreferences = {
   avatarFile: null,
   avatarUpdatedAt: null,
 }
-const DEFAULT_AVATAR_SRC = publicAssetPath('app-icon.png')
+const DEFAULT_AVATAR_SRC = publicAssetPath('app-icon.svg')
 
 function localDateKey(date: Date) {
   const year = date.getFullYear()
