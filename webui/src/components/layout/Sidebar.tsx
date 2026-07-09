@@ -614,6 +614,7 @@ export function Sidebar({ isMobile = false, onRequestClose }: SidebarProps) {
             </span>
           </div>
           <div className={`flex items-center ${expanded ? 'gap-1.5' : 'flex-col gap-2'}`}>
+            {/*
             <a
               href="https://github.com/NanmiCoder/cc-haha"
               target="_blank"
@@ -625,6 +626,7 @@ export function Sidebar({ isMobile = false, onRequestClose }: SidebarProps) {
             >
               <GitHubIcon />
             </a>
+            */}
             {isMobile ? (
               <button
                 type="button"
