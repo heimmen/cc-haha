@@ -31,7 +31,6 @@ docs/
 
 # CI / Quality / Release scripts (not needed at runtime)
 scripts/
-bin/
 
 # Test artifacts
 __tests__/

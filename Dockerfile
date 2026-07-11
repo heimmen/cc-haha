@@ -46,6 +46,9 @@ COPY adapters/ adapters/
 # ── Runtime support files (mac_helper.py etc.) ──────────────
 COPY runtime/ runtime/
 
+# ── CLI launcher (spawned by server as child process) ───────
+COPY bin/ bin/
+
 # ── Server source ───────────────────────────────────────────
 COPY src/ src/
 COPY stubs/ stubs/
@@ -62,6 +65,7 @@ WORKDIR /app
 COPY --from=build /app/node_modules  node_modules/
 COPY --from=build /app/adapters     adapters/
 COPY --from=build /app/runtime      runtime/
+COPY --from=build /app/bin          bin/
 COPY --from=build /app/src           src/
 COPY --from=build /app/webui/dist    webui/dist/
 COPY --from=build /app/package.json  .
