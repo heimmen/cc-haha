@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+desktop/node_modules/
+webui/node_modules/
+adapters/*/node_modules/
+
+# Git & CI
+.git/
+.github/
+.gitignore
+.gitattributes
+
+# Build artifacts
+desktop/dist/
+artifacts/
+webui/dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Other apps — include TS sources (server imports them) but exclude heavy parts
+desktop/
+adapters/*/node_modules/
+adapters/*/dist/
+adapters/*/.env
+
+# Docs (VitePress)
+docs/
+
+# CI / Quality / Release scripts (not needed at runtime)
+scripts/
+bin/
+
+# Test artifacts
+__tests__/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+coverage/
+
+# Documentation markdown — keep only operational ones
+*.md
+!README.md
+!CLAUDE.md
+!AGENTS.md
+!SKILL.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
