@@ -54,6 +54,10 @@ COPY src/ src/
 COPY stubs/ stubs/
 COPY tsconfig.json .
 
+# ── Bun config & macro preload (defines MACRO.VERSION etc.) ─
+COPY bunfig.toml .
+COPY preload.ts .
+
 
 # ============================================================
 # Stage 2: Runtime — minimal image with just what's needed
@@ -69,6 +73,8 @@ COPY --from=build /app/bin          bin/
 COPY --from=build /app/src           src/
 COPY --from=build /app/webui/dist    webui/dist/
 COPY --from=build /app/package.json  .
+COPY --from=build /app/bunfig.toml   .
+COPY --from=build /app/preload.ts    .
 COPY --from=build /app/stubs       stubs/
 COPY --from=build /app/tsconfig.json .
 
