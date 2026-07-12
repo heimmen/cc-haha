@@ -35,6 +35,7 @@ echo "  Volume:   $DATA_VOLUME -> /root/.claude"
 echo ""
 
 docker run -d \
+  -e CLAUDE_H5_ALLOW_ALL_ORIGINS=1 \
   -p "$HOST_PORT:33055" \
   -v "$DATA_VOLUME:/root/.claude" \
   --name "$CONTAINER_NAME" \

@@ -102,6 +102,10 @@ export function shouldRequireH5Token({
     return false
   }
 
+  if (process.env.CLAUDE_H5_ALLOW_ALL_ORIGINS === '1') {
+    return false
+  }
+
   if (!isH5BrowserCapabilityPath(url.pathname)) {
     return false
   }
