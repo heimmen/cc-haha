@@ -5,11 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONTAINER_NAME="${CONTAINER_NAME:-mf-cc}"
 IMAGE_TAG="${IMAGE_TAG:-mf-cc}"
 DATA_VOLUME="${DATA_VOLUME:-mf-cc-data}"
-
-# --network host: shares the host's network stack, so port 33055 inside the
-# container is directly available as localhost:33055 on the host — no -p flag
-# needed. Port mapping (-p) doesn't work here because the server's H5 access
-# system blocks requests from non-loopback IPs (Docker bridge proxy IP).
+HOST_PORT="${HOST_PORT:-33055}"
 
 if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
   echo "Usage: $0 [-l|--logs]"
@@ -18,6 +14,7 @@ if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
   echo "  CONTAINER_NAME   Container name (default: mf-cc)"
   echo "  IMAGE_TAG        Docker image tag  (default: mf-cc)"
   echo "  DATA_VOLUME      Volume name/path for /root/.claude (default: mf-cc-data)"
+  echo "  HOST_PORT        Host port to bind (default: 33055)"
   echo ""
   echo "Options:"
   echo "  -l, --logs   Tail container logs after starting"
@@ -33,18 +30,18 @@ fi
 echo "Starting mf-cc container..."
 echo "  Image:    $IMAGE_TAG"
 echo "  Name:     $CONTAINER_NAME"
-echo "  Network:  host (port 33055 binds directly to host)"
+echo "  Port:     $HOST_PORT -> 33055"
 echo "  Volume:   $DATA_VOLUME -> /root/.claude"
 echo ""
 
 docker run -d \
-  --network host \
+  -p "$HOST_PORT:33055" \
   -v "$DATA_VOLUME:/root/.claude" \
   --name "$CONTAINER_NAME" \
   "$IMAGE_TAG"
 
 echo "Container started: $CONTAINER_NAME"
-echo "Open http://localhost:33055 in your browser."
+echo "Open http://localhost:$HOST_PORT in your browser."
 
 # Optional: tail logs if -l flag is passed
 if [ "${1:-}" = "-l" ] || [ "${1:-}" = "--logs" ]; then

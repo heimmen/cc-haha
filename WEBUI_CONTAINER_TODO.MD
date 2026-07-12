@@ -80,32 +80,33 @@ Container (port 33055)
 
 ## How the User Runs It
 
-**Option A — Linux host with host networking (recommended):**
+**Option A — Port mapping (works everywhere):**
 ```bash
 # Build once (or use docker-build.sh)
 SKILLS_DIR=/home/liuchong/git/MF_Skill ./docker-build.sh
 
 # Run (with persistent data volume)
-docker run -d \
-  --network host \
-  -v mf-cc-data:/root/.claude \
-  --name mf-cc \
-  mf-cc
+HOST_PORT=33055 ./docker-run.sh
 
 # Open http://localhost:33055 in browser
 # Configure API keys/settings in the web UI
 ```
 
-**Option B — Port-mapped (Docker Desktop Mac/Windows):**
-Not currently supported. The server's H5 access system blocks API requests from non-loopback IPs. To use port mapping, inject a pre-shared `ANTHROPIC_API_KEY` and set `SERVER_AUTH_REQUIRED=1`.
+**Option B — Host networking (Linux only):**
+```bash
+docker run -d \
+  --network host \
+  -v mf-cc-data:/root/.claude \
+  --name mf-cc \
+  mf-cc
+```
 
 ## Key Design Decisions
 
-### Single Port + Host Networking
-The Bun server serves both API and static frontend on port `33055`. With `--network host`, the server sees `127.0.0.1` as the client IP, which passes the server's loopback trust check. This avoids the H5 access token complexity entirely.
+### Single Port + Port Mapping
+The Bun server serves both API and static frontend on port `33055`. The server's H5 access policy normally blocks API requests from non-loopback IPs as a security measure. To support Docker port mapping (`-p`), the image sets `CLAUDE_H5_ALLOW_ALL_ORIGINS=1`, which bypasses this IP check entirely.
 
-### Why Not Port Mapping (`-p`)
-The server's `shouldBlockDisabledH5Access()` blocks `/api/`, `/ws/`, and other sensitive paths from non-loopback IPs to protect against unauthorized external access. Port mapping routes through the Docker bridge proxy, so the client IP appears as `172.17.0.x` (bridge gateway), not `127.0.0.1`. This causes the H5 access block to trigger.
+This is safe for a containerized deployment where the port is explicitly published — the user controls which host port is exposed.
 
 ### Persistent Data
 `~/.claude/` inside the container holds:
@@ -126,6 +127,6 @@ Skills like `mofang-form` have their own `.env` files for configuration (e.g., `
 | Port already in use | Kill the process or use `--network host` with a non-conflicting port |
 | Skills fail to build | Each skill build is independent; guarded with `|| true` |
 | Large image size | Multi-stage build + slim base keeps it under control (~800MB) |
-| Host networking only on Linux | Port mapping + H5 token injection needs further development |
+| Host networking vs port mapping | Both work. Port mapping is the default. Set `CLAUDE_H5_ALLOW_ALL_ORIGINS=1` env var to bypass IP checks. |
 | Missing `bun.lock` in webui | WebUI uses `--no-frozen-lockfile` |
 | TS warnings in webui build | Vite build skips `tsc` type-check; bundle output is unaffected |

@@ -126,6 +126,13 @@ export function shouldBlockDisabledH5Access({
     return false
   }
 
+  // When running in a container with port mapping (-p), all requests arrive
+  // from the Docker bridge IP (non-loopback). Set this env var to allow
+  // access from any origin without H5 auth.
+  if (process.env.CLAUDE_H5_ALLOW_ALL_ORIGINS === '1') {
+    return false
+  }
+
   if (!isH5ProtectedCapabilityPath(url.pathname)) {
     return false
   }

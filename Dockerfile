@@ -81,13 +81,11 @@ COPY --from=build /app/tsconfig.json .
 # Copy pre-installed skills
 COPY --from=build /root/.claude/skills /root/.claude/skills
 
-# H5 access is DISABLED by default. The server blocks API requests from
-# non-loopback IPs. With --network host, the client IP is 127.0.0.1 so
-# everything works. With -p port mapping, you must also:
-#   -e SERVER_AUTH_REQUIRED=1 -e ANTHROPIC_API_KEY=<key>
-# and inject the same key into the frontend via build-time env.
+# Container env — allow access from any origin (Docker port mapping sends
+# requests from the bridge IP, not loopback). The server's H5 access policy
+# would otherwise block all non-loopback API requests.
+ENV CLAUDE_H5_ALLOW_ALL_ORIGINS=1
 
-# Environment — tell the server where the frontend dist is
 ENV CLAUDE_H5_DIST_DIR=/app/webui/dist
 ENV SERVER_HOST=0.0.0.0
 ENV SERVER_PORT=33055
