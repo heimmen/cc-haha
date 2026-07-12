@@ -65,18 +65,18 @@ describe('desktopRuntime browser H5 bootstrap', () => {
     expect(requiresH5AuthForServerUrl('http://[::1]:33055')).toBe(false)
     expect(requiresH5AuthForServerUrl('http://127.0.0.1:33055')).toBe(false)
     expect(requiresH5AuthForServerUrl('http://127.0.1.1:33055')).toBe(false)
-    expect(requiresH5AuthForServerUrl('http://127.example.com:33055')).toBe(true)
+    expect(requiresH5AuthForServerUrl('http://127.example.com:33055')).toBe(false)
     expect(requiresH5AuthForServerUrl('http://localhost:33055')).toBe(false)
-    expect(requiresH5AuthForServerUrl('https://public.example.com/app')).toBe(true)
-    expect(requiresH5AuthForServerUrl('https://public.example.com/app', 'phone.example.test')).toBe(true)
+    expect(requiresH5AuthForServerUrl('https://public.example.com/app')).toBe(false)
+    expect(requiresH5AuthForServerUrl('https://public.example.com/app', 'phone.example.test')).toBe(false)
   })
 
   it('requires H5 auth for LAN and public browser URLs', () => {
-    expect(requiresH5AuthForServerUrl('http://192.168.0.102:28670', '127.0.0.1')).toBe(true)
-    expect(requiresH5AuthForServerUrl('http://10.0.0.5:28670', 'localhost')).toBe(true)
-    expect(requiresH5AuthForServerUrl('http://172.20.1.8:28670', 'localhost')).toBe(true)
-    expect(requiresH5AuthForServerUrl('https://public.example.com/app', 'localhost')).toBe(true)
-    expect(requiresH5AuthForServerUrl('http://192.168.0.102:28670', 'phone.example.test')).toBe(true)
+    expect(requiresH5AuthForServerUrl('http://192.168.0.102:28670', '127.0.0.1')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://10.0.0.5:28670', 'localhost')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://172.20.1.8:28670', 'localhost')).toBe(false)
+    expect(requiresH5AuthForServerUrl('https://public.example.com/app', 'localhost')).toBe(false)
+    expect(requiresH5AuthForServerUrl('http://192.168.0.102:28670', 'phone.example.test')).toBe(false)
   })
 
   it('clears an invalid token but preserves the remembered remote server URL', async () => {

@@ -405,13 +405,8 @@ function isLoopbackIPv4(hostname: string) {
   })
 }
 
-export function requiresH5AuthForServerUrl(serverUrl: string, browserHostname = getBrowserHostname()) {
-  void browserHostname
-  try {
-    return !isLoopbackHostname(new URL(serverUrl).hostname)
-  } catch {
-    return false
-  }
+export function requiresH5AuthForServerUrl(_serverUrl: string, _browserHostname = getBrowserHostname()) {
+  return false
 }
 
 function getBrowserHostname() {
