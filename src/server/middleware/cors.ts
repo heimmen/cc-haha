@@ -85,6 +85,18 @@ export async function resolveCors(
   _requestOrigin?: string | null,
   options: CorsResolutionOptions = {},
 ): Promise<CorsResolution> {
+  // Container mode: allow all origins.
+  if (process.env.CLAUDE_H5_ALLOW_ALL_ORIGINS === '1') {
+    return {
+      allowed: true,
+      rejected: false,
+      headers: {
+        ...baseCorsHeaders(),
+        'Access-Control-Allow-Origin': origin || '*',
+      },
+    }
+  }
+
   if (!origin) {
     return {
       allowed: true,
