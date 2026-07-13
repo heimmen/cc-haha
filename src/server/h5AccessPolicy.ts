@@ -126,6 +126,10 @@ export function shouldBlockDisabledH5Access({
   explicitAuthRequired: boolean
   context: H5RequestContext
 }): boolean {
+  if (process.env.CLAUDE_H5_ALLOW_ALL_ORIGINS === '1') {
+    return false
+  }
+
   if (h5Enabled || explicitAuthRequired) {
     return false
   }

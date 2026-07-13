@@ -87,18 +87,6 @@ export async function handleH5AccessApi(
           throw methodNotAllowed(req.method, '/api/h5-access/verify')
         }
 
-        // When running in a container with CLAUDE_H5_ALLOW_ALL_ORIGINS=1,
-        // bypass all H5 token validation — the env var is the auth gate.
-        if (process.env.CLAUDE_H5_ALLOW_ALL_ORIGINS === '1') {
-          return Response.json({ ok: true })
-        }
-
-        const token = getBearerToken(req)
-        const isValid = await h5AccessService.validateToken(token)
-        if (!isValid) {
-          throw new ApiError(401, 'Invalid or missing H5 access token', 'UNAUTHORIZED')
-        }
-
         return Response.json({ ok: true })
       }
 

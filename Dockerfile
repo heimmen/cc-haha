@@ -87,9 +87,6 @@ COPY --from=build /app/tsconfig.json .
 # Copy pre-installed skills
 COPY --from=build /root/.claude/skills /root/.claude/skills
 
-# Copy H5 access settings (valid token generated during build)
-COPY --from=build /root/.claude/cc-haha /root/.claude/cc-haha
-
 # Environment — tell the server where the frontend dist is
 # Note: set CLAUDE_H5_ALLOW_ALL_ORIGINS=1 at runtime when using port mapping.
 ENV CLAUDE_H5_DIST_DIR=/app/webui/dist
