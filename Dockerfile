@@ -18,12 +18,6 @@ COPY webui/ webui/
 # Vite strips types during bundling — the production bundle is unaffected.
 RUN cd webui && node ./node_modules/vite/bin/vite.js build
 
-# ── H5 token: generate a valid token so the frontend auto-authenticates
-# for non-loopback hostnames (e.g. via domain name). The token is written
-# into both the server's settings.json and injected into index.html.
-COPY gen-h5-token.mjs .
-RUN node gen-h5-token.mjs && rm gen-h5-token.mjs
-
 # ── Skills (from external build-context) ────────────────────
 COPY --from=mf-skill /mofang-form       /tmp/skills/mofang-form
 COPY --from=mf-skill /mofang_records    /tmp/skills/mofang-records
