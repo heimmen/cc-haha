@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+!webui/.env.development
 node_modules
 openspec
 .DS_Store
