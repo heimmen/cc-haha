@@ -11,4 +11,4 @@ cd "$PROJECT_ROOT"
 #
 # setsid -w: create new session, exec the command, and wait for it to exit.
 # The command inherits our stdin/stdout/stderr so logs are still visible.
-SERVER_PORT=33055 setsid -w bun run src/server/index.ts </dev/null
+SERVER_PORT=33057 setsid -w bun run src/server/index.ts </dev/null

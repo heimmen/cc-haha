@@ -22,7 +22,7 @@ cd webui && bun install        # web UI
 
 ### Run Web UI (backed + frontend)
 ```bash
-cd webui && bun run dev:all    # Starts backend (:33055) + Vite dev server (:33056)
+cd webui && bun run dev:all    # Starts backend (:33057) + Vite dev server (:33056)
 cd webui && bun run stop:all   # Stops both
 cd webui && bun run start:server  # Backend only
 cd webui && bun run dev           # Frontend only
@@ -90,8 +90,9 @@ All surfaces share the same filesystem state (`~/.claude/`, project `.claude/`).
 - `webui/src/stores/` — Zustand stores for web UI state management
 - `webui/vite.config.ts` — Pure web Vite config (port 33056)
 - `webui/vitest.config.ts` — Vitest config (uses jsdom, testTimeout: 15000)
-- **Default backend server port**: 33055
-- **Default frontend dev server port**: 33056
+- **Container backend port**: 33055
+- **Dev backend server port**: 33057
+- **Dev frontend server port**: 33056
 - **Settings UI**: Only "General" and "Providers" tabs are shown; General tab only displays Appearance/theme selector
 
 ### IM Adapters (`adapters/`)
